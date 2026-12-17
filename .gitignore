@@ -46,3 +46,7 @@ firestore-debug.log
 
 # secrets
 service-account-key.json
+!.env.example
+
+# demo seed working files (videos, cache)
+/scripts/demo/out/

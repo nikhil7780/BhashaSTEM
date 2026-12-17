@@ -8,7 +8,7 @@
  * - TranslateTextOutput - The return type for the translateText function.
  */
 
-import { ai } from '@/ai/genkit';
+import { ai, LITE_MODEL } from '@/ai/genkit';
 import { z } from 'zod';
 
 const TranslateTextInputSchema = z.object({
@@ -38,9 +38,10 @@ export async function translateText(
 
 const translateTextPrompt = ai.definePrompt({
   name: 'translateTextPrompt',
+  model: LITE_MODEL,
   input: { schema: TranslateTextInputSchema },
   output: { schema: TranslateTextOutputSchema },
-  prompt: `You are a translation expert specializing in STEM terminology. Translate the following JSON object containing a question and its answers from English to {{{targetLanguage}}}.
+  prompt: `You are a translation expert specializing in STEM terminology. Translate the following JSON object containing a question and its answers from English to {{{targetLanguage}}}. Write in {{{targetLanguage}}}'s own native script (e.g. Devanagari for Hindi, Tamil script for Tamil), not romanised letters.
 
 Respond with a JSON object in the same format, containing the translated text. Return ONLY the JSON object.
 

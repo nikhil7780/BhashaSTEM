@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, useMemo, useCallback, useRef } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
   useFirestore,
@@ -36,9 +37,11 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
+  ArrowLeft,
   Trash2,
   PlusCircle,
   Loader2,
+  Lock,
   Check,
   X,
   Save,
@@ -54,7 +57,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { translateText } from '@/ai/flows/translate-text';
+import type { TranslateTextOutput } from '@/ai/flows/translate-text';
+import { callAi } from '@/lib/api/ai-client';
+import { ExplainMyWayButton } from '@/components/engagement/explain-my-way';
+import { recordActivity } from '@/lib/engagement/gamification';
+import { useProfile } from '@/hooks/use-profile';
+import { isStaff } from '@/lib/engagement/profile';
+import type { Course } from '@/lib/engagement/courses';
 
 interface Answer {
   id: string;
@@ -75,10 +84,12 @@ interface Quiz {
   id: string;
   name: string;
   description: string;
+  courseId?: string;
 }
 
 export default function QuizClientView({ quizId }: { quizId: string }) {
   const firestore = useFirestore();
+  const { user, profile } = useProfile();
   const [userType, setUserType] = useState<'student' | 'teacher' | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -100,6 +111,12 @@ export default function QuizClientView({ quizId }: { quizId: string }) {
   const { data: questionsData, isLoading: areQuestionsLoading } =
     useCollection<Omit<Question, 'answers' | 'ref'>>(questionsQuery);
 
+  const courseRef = useMemoFirebase(
+    () => (firestore && quiz?.courseId ? doc(firestore, 'courses', quiz.courseId) : null),
+    [firestore, quiz?.courseId]
+  );
+  const { data: course, isLoading: isCourseLoading } = useDoc<Omit<Course, 'id'>>(courseRef);
+
   useEffect(() => {
     const type = localStorage.getItem('userType') as
       | 'student'
@@ -109,7 +126,7 @@ export default function QuizClientView({ quizId }: { quizId: string }) {
     setLoading(false);
   }, []);
 
-  if (isQuizLoading || areQuestionsLoading || loading) {
+  if (isQuizLoading || areQuestionsLoading || isCourseLoading || loading) {
     return (
       <div className="flex h-full items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin" />
@@ -119,6 +136,30 @@ export default function QuizClientView({ quizId }: { quizId: string }) {
 
   if (!quiz) {
     return <div>Quiz not found.</div>;
+  }
+
+  const staff = isStaff(profile?.userType ?? userType);
+  const isEnrolled = !quiz.courseId || !course || (!!user && (course.studentIds || []).includes(user.uid));
+  const backHref = quiz.courseId ? `/courses/${quiz.courseId}` : '/courses';
+
+  if (!staff && !isEnrolled) {
+    return (
+      <div className="flex-1 space-y-4 p-4 md:p-8 max-w-2xl mx-auto">
+        <Link href="/courses" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
+          <ArrowLeft className="h-4 w-4" /> My Courses
+        </Link>
+        <Card className="p-8 text-center space-y-3">
+          <Lock className="mx-auto h-10 w-10 text-muted-foreground" />
+          <h2 className="font-headline text-2xl font-bold">{quiz.name}</h2>
+          <p className="text-sm text-muted-foreground">
+            You must enroll in {course?.code || 'this course'} to access this assessment.
+          </p>
+          <Button asChild>
+            <Link href="/courses">Go to My Courses</Link>
+          </Button>
+        </Card>
+      </div>
+    );
   }
 
   const questions =
@@ -131,7 +172,11 @@ export default function QuizClientView({ quizId }: { quizId: string }) {
 
   return (
     <div className="flex-1 space-y-6 p-4 md:p-8">
-      {userType === 'teacher' ? (
+      <Link href={backHref} className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
+        <ArrowLeft className="h-4 w-4" /> {course ? `Back to ${course.code}` : 'Back to My Courses'}
+      </Link>
+
+      {staff ? (
         <EditableQuizHeader quiz={quiz} quizRef={quizRef} />
       ) : (
         <Card>
@@ -144,14 +189,15 @@ export default function QuizClientView({ quizId }: { quizId: string }) {
         </Card>
       )}
 
-      {userType === 'teacher' ? (
+      {staff ? (
         <TeacherView
           questions={questions || []}
           questionsCollection={questionsCollection}
           quizRef={quizRef}
+          backHref={backHref}
         />
       ) : (
-        <StudentView quizId={quizId} questions={questions} />
+        <StudentView quizId={quizId} questions={questions} backHref={backHref} />
       )}
     </div>
   );
@@ -213,10 +259,12 @@ function TeacherView({
   questions,
   questionsCollection,
   quizRef,
+  backHref,
 }: {
   questions: (Omit<Question, 'answers'> & { ref: DocumentReference })[];
   questionsCollection: any;
   quizRef: DocumentReference | null;
+  backHref: string;
 }) {
   const router = useRouter();
 
@@ -232,7 +280,7 @@ function TeacherView({
 
   const handleSaveChanges = () => {
     // Since documents auto-save on blur, we just navigate back or show success.
-    router.push('/quizzes');
+    router.push(backHref);
   };
 
   return (
@@ -438,9 +486,11 @@ type TranslatedContent = {
 function StudentView({
   quizId,
   questions,
+  backHref,
 }: {
   quizId: string;
   questions: (Omit<Question, 'answers' | 'ref'> & { ref: DocumentReference })[] | null;
+  backHref: string;
 }) {
   const [selectedAnswers, setSelectedAnswers] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
@@ -522,11 +572,8 @@ function StudentView({
       timeTaken
     });
 
-    // 3. Update User XP
-    const userProfileRef = doc(firestore, 'users', user.uid);
-    updateDocumentNonBlocking(userProfileRef, {
-      totalXp: increment(xpGained)
-    });
+    // 3. Update XP, weekly league XP, streak and daily quests in one place
+    recordActivity(firestore, user.uid, 'quiz', xpGained);
   };
 
   if (!questions) return <Loader2 className="animate-spin" />;
@@ -585,7 +632,12 @@ function StudentView({
                 <p className="text-3xl font-bold">{((score / totalQuestions) * 100).toFixed(0)}%</p>
               </div>
             </div>
-            <Button onClick={() => window.location.reload()} variant="outline" className="mt-6">Try Again</Button>
+            <div className="mt-6 flex gap-3">
+              <Button onClick={() => window.location.reload()} variant="outline">Try Again</Button>
+              <Button asChild>
+                <Link href={backHref}>Back to Course</Link>
+              </Button>
+            </div>
           </CardContent>
         </Card>
       )}
@@ -742,8 +794,8 @@ const processQueue = async () => {
 
       // Only wait if we actually hit the API
       if (performedApiCall) {
-        // Increased delay to 1500ms to be extremely safe with rate limits on desktop
-        await new Promise(resolve => setTimeout(resolve, 1500));
+        // Short gap between calls; the server falls back across free models when one is busy.
+        await new Promise(resolve => setTimeout(resolve, 500));
       } else {
         // Small delay just to yield event loop
         await new Promise(resolve => setTimeout(resolve, 50));
@@ -824,7 +876,7 @@ function QuestionDisplay({
           const answersToTranslate = answersData.map(a => ({ id: a.id, text: a.text }));
 
           // Use the original English text for translation source
-          const result = await translateText({
+          const result = await callAi<TranslateTextOutput>('translate-quiz', {
             question: question.text,
             answers: answersToTranslate,
             targetLanguage: language,
@@ -953,6 +1005,13 @@ function QuestionDisplay({
               );
             })}
           </RadioGroup>
+        )}
+        {submitted && (
+          <div className="mt-3 flex justify-end">
+            <ExplainMyWayButton
+              concept={`${question.text} (Correct answer: ${answersData?.find(a => a.id === question.correctAnswerId)?.text ?? 'unknown'})`}
+            />
+          </div>
         )}
       </CardContent>
     </Card>

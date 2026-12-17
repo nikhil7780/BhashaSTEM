@@ -35,6 +35,8 @@ import { languages } from '@/lib/data';
 import { askQuestionAction } from './actions';
 import type { AskQuestionState } from './actions';
 import { cn } from '@/lib/utils';
+import Link from 'next/link';
+import { ExplainMyWayButton } from '@/components/engagement/explain-my-way';
 
 const formSchema = z.object({
   question: z
@@ -158,6 +160,17 @@ export default function AskPage() {
                       <p className="text-sm whitespace-pre-wrap">
                         {entry.content}
                       </p>
+                      {entry.role === 'assistant' && conversation[index - 1]?.role === 'user' && (
+                        <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-border/50 pt-2">
+                          <ExplainMyWayButton concept={conversation[index - 1].content} />
+                          <Link
+                            href={`/campus/qa?q=${encodeURIComponent(conversation[index - 1].content.slice(0, 200))}`}
+                            className="text-xs text-muted-foreground underline-offset-2 hover:underline"
+                          >
+                            Career or campus question? Ask a senior
+                          </Link>
+                        </div>
+                      )}
                     </div>
                     {entry.role === 'user' && (
                       <Avatar>

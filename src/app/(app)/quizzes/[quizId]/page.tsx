@@ -1,5 +1,6 @@
 import QuizClientView from './client-view';
 
-export default function QuizPage({ params: { quizId } }: { params: { quizId: string } }) {
+export default async function QuizPage({ params }: { params: Promise<{ quizId: string }> }) {
+  const { quizId } = await params;
   return <QuizClientView quizId={quizId} />;
 }

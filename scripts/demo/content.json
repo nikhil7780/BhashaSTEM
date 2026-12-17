@@ -1,0 +1,2605 @@
+{
+  "teachers": [
+    {
+      "username": "ananya_rao",
+      "name": "Dr. Ananya Rao",
+      "branch": "Physics",
+      "bio": "Associate Professor, Physics. I make Newton feel like common sense.",
+      "skills": [
+        "Research",
+        "Public Speaking",
+        "Electronics"
+      ],
+      "interests": [
+        "Space",
+        "Reading",
+        "Badminton"
+      ]
+    },
+    {
+      "username": "karthik_iyer",
+      "name": "Prof. Karthik Iyer",
+      "branch": "Mathematics",
+      "bio": "Professor of Mathematics. Calculus is just the study of change, and change is everywhere.",
+      "skills": [
+        "Mathematics",
+        "Machine Learning",
+        "Research"
+      ],
+      "interests": [
+        "Chess",
+        "Cricket",
+        "Music"
+      ]
+    },
+    {
+      "username": "meera_nair",
+      "name": "Dr. Meera Nair",
+      "branch": "Chemistry",
+      "bio": "Assistant Professor, Chemistry. Bonds, reactions and the occasional colourful explosion.",
+      "skills": [
+        "Research",
+        "Writing"
+      ],
+      "interests": [
+        "Cooking",
+        "Travel",
+        "Photography"
+      ]
+    },
+    {
+      "username": "farhan_ali",
+      "name": "Prof. Farhan Ali",
+      "branch": "Biotechnology",
+      "bio": "Professor, Life Sciences. From cells to genomes, biology is code that writes itself.",
+      "skills": [
+        "Research",
+        "Data Analysis",
+        "Public Speaking"
+      ],
+      "interests": [
+        "Football",
+        "Reading",
+        "Startups"
+      ]
+    }
+  ],
+  "students": [
+    {
+      "username": "aarav_sharma",
+      "name": "Aarav Sharma",
+      "year": 1,
+      "branch": "Computer Science",
+      "learningLanguage": "Hindi",
+      "interests": [
+        "Cricket",
+        "Gaming",
+        "Bollywood"
+      ],
+      "favourites": "RCB, Virat Kohli, 3 Idiots, BGMI",
+      "skills": [
+        "Frontend",
+        "Competitive Coding",
+        "UI/UX Design"
+      ],
+      "style": "story",
+      "goals": "Build my first web app and top PHY101",
+      "bio": "First-year CSE. Cricket on weekends, code on weekdays.",
+      "streak": 12,
+      "longestStreak": 15,
+      "showInterests": true
+    },
+    {
+      "username": "diya_menon",
+      "name": "Diya Menon",
+      "year": 1,
+      "branch": "Electronics & Communication",
+      "learningLanguage": "English",
+      "interests": [
+        "Music",
+        "Dance",
+        "K-Drama"
+      ],
+      "favourites": "BTS, AR Rahman, Crash Landing on You",
+      "skills": [
+        "UI/UX Design",
+        "Writing",
+        "Video Editing"
+      ],
+      "style": "real-world",
+      "goals": "Get comfortable with calculus",
+      "bio": "ECE fresher. Classical dancer, K-drama critic.",
+      "streak": 6,
+      "longestStreak": 9,
+      "showInterests": true
+    },
+    {
+      "username": "rohan_kulkarni",
+      "name": "Rohan Kulkarni",
+      "year": 2,
+      "branch": "Mechanical",
+      "learningLanguage": "Hindi",
+      "interests": [
+        "Football",
+        "F1 & Cars",
+        "Bikes"
+      ],
+      "favourites": "Max Verstappen, Royal Enfield, Messi",
+      "skills": [
+        "CAD/Mechanical",
+        "Robotics",
+        "Electronics"
+      ],
+      "style": "step-by-step",
+      "goals": "Build a line-following robot",
+      "bio": "Mech '28. If it has an engine, I want to open it.",
+      "streak": 3,
+      "longestStreak": 11,
+      "showInterests": true
+    },
+    {
+      "username": "sneha_reddy",
+      "name": "Sneha Reddy",
+      "year": 2,
+      "branch": "Computer Science",
+      "learningLanguage": "Telugu",
+      "interests": [
+        "Tollywood",
+        "Cooking",
+        "Badminton"
+      ],
+      "favourites": "RRR, PV Sindhu, Biryani",
+      "skills": [
+        "Backend",
+        "Machine Learning",
+        "Data Analysis"
+      ],
+      "style": "real-world",
+      "goals": "Land an ML internship",
+      "bio": "CSE '28. Training models by day, perfecting biryani by night.",
+      "streak": 21,
+      "longestStreak": 21,
+      "showInterests": true
+    },
+    {
+      "username": "vikram_singh",
+      "name": "Vikram Singh",
+      "year": 3,
+      "branch": "AI & ML",
+      "learningLanguage": "Hindi",
+      "interests": [
+        "Cricket",
+        "Startups",
+        "Fitness"
+      ],
+      "favourites": "MS Dhoni, Shark Tank India",
+      "skills": [
+        "Machine Learning",
+        "Data Analysis",
+        "Backend",
+        "Public Speaking"
+      ],
+      "style": "real-world",
+      "goals": "Mentor juniors and build a startup",
+      "bio": "3rd year AI&ML. Ex-intern at a fintech startup. Ask me about ML projects.",
+      "streak": 9,
+      "longestStreak": 30,
+      "showInterests": true
+    },
+    {
+      "username": "priya_subramanian",
+      "name": "Priya Subramanian",
+      "year": 3,
+      "branch": "Information Science",
+      "learningLanguage": "Tamil",
+      "interests": [
+        "Chess",
+        "Reading",
+        "Space"
+      ],
+      "favourites": "Viswanathan Anand, Interstellar, ISRO",
+      "skills": [
+        "Research",
+        "Mathematics",
+        "Data Analysis",
+        "Writing"
+      ],
+      "style": "step-by-step",
+      "goals": "Publish a research paper, go for an MS",
+      "bio": "3rd year ISE. Chess, maths and ISRO fan-girl.",
+      "streak": 34,
+      "longestStreak": 34,
+      "showInterests": true
+    },
+    {
+      "username": "arjun_das",
+      "name": "Arjun Das",
+      "year": 1,
+      "branch": "Electronics & Communication",
+      "learningLanguage": "Bengali",
+      "interests": [
+        "Football",
+        "Photography",
+        "Anime"
+      ],
+      "favourites": "Mohun Bagan, One Piece, Satyajit Ray",
+      "skills": [
+        "Electronics",
+        "Embedded/IoT",
+        "Photography"
+      ],
+      "style": "story",
+      "goals": "Make my own IoT weather station",
+      "bio": "ECE fresher from Kolkata. Anime, football and soldering.",
+      "streak": 4,
+      "longestStreak": 6,
+      "showInterests": false
+    },
+    {
+      "username": "kavya_gowda",
+      "name": "Kavya Gowda",
+      "year": 2,
+      "branch": "Biotechnology",
+      "learningLanguage": "Kannada",
+      "interests": [
+        "Art & Drawing",
+        "Travel",
+        "Web Series"
+      ],
+      "favourites": "Coorg, Panchayat, Kantara",
+      "skills": [
+        "Research",
+        "Writing",
+        "UI/UX Design"
+      ],
+      "style": "story",
+      "goals": "Work in genetics research",
+      "bio": "Biotech '28. I draw cells for fun.",
+      "streak": 8,
+      "longestStreak": 13,
+      "showInterests": true
+    },
+    {
+      "username": "ishaan_patel",
+      "name": "Ishaan Patel",
+      "year": 4,
+      "branch": "Computer Science",
+      "learningLanguage": "English",
+      "interests": [
+        "Gaming",
+        "Startups",
+        "F1 & Cars"
+      ],
+      "favourites": "Valorant, Zerodha, Lewis Hamilton",
+      "skills": [
+        "Cloud/DevOps",
+        "Backend",
+        "Mobile Apps",
+        "Project Management"
+      ],
+      "style": "real-world",
+      "goals": "Join a product company, mentor juniors",
+      "bio": "Final-year CSE. Placed at a product startup. Happy to review resumes.",
+      "streak": 15,
+      "longestStreak": 40,
+      "showInterests": true
+    },
+    {
+      "username": "meghna_bose",
+      "name": "Meghna Bose",
+      "year": 1,
+      "branch": "Biotechnology",
+      "learningLanguage": "Bengali",
+      "interests": [
+        "Music",
+        "Reading",
+        "Cooking"
+      ],
+      "favourites": "Rabindra Sangeet, Feluda, Mishti Doi",
+      "skills": [
+        "Writing",
+        "Public Speaking"
+      ],
+      "style": "story",
+      "goals": "Understand genetics deeply",
+      "bio": "Biotech fresher. Books, songs and sweets.",
+      "streak": 2,
+      "longestStreak": 5,
+      "showInterests": true
+    },
+    {
+      "username": "tanvi_joshi",
+      "name": "Tanvi Joshi",
+      "year": 2,
+      "branch": "Computer Science",
+      "learningLanguage": "Hindi",
+      "interests": [
+        "Badminton",
+        "Hollywood",
+        "Fashion"
+      ],
+      "favourites": "Saina Nehwal, Marvel, Sabyasachi",
+      "skills": [
+        "UI/UX Design",
+        "Frontend",
+        "Video Editing"
+      ],
+      "style": "real-world",
+      "goals": "Design apps people love",
+      "bio": "CSE '28. Designer who codes.",
+      "streak": 0,
+      "longestStreak": 7,
+      "showInterests": true
+    },
+    {
+      "username": "nikhil_rao",
+      "name": "Nikhil Rao",
+      "year": 1,
+      "branch": "Mechanical",
+      "learningLanguage": "Kannada",
+      "interests": [
+        "Cricket",
+        "Bikes",
+        "Gaming"
+      ],
+      "favourites": "KL Rahul, KTM Duke, FIFA",
+      "skills": [
+        "CAD/Mechanical",
+        "Electronics"
+      ],
+      "style": "step-by-step",
+      "goals": "Join the college Formula Student team",
+      "bio": "Mech fresher. Bikes > everything.",
+      "streak": 5,
+      "longestStreak": 5,
+      "showInterests": true
+    }
+  ],
+  "alumni": [
+    {
+      "username": "sanjana_kapoor",
+      "name": "Sanjana Kapoor",
+      "branch": "Computer Science",
+      "bio": "SDE-2 at Google, Bengaluru. Class of 2022. I love helping juniors crack interviews.",
+      "company": "Google",
+      "domain": "Software Engineer (SDE-2)",
+      "skills": [
+        "Backend",
+        "Cloud/DevOps",
+        "Competitive Coding"
+      ],
+      "openTo": [
+        "Mock interview",
+        "Resume review",
+        "Placements prep"
+      ],
+      "interests": [
+        "Travel",
+        "Reading"
+      ]
+    },
+    {
+      "username": "rahul_menon",
+      "name": "Rahul Menon",
+      "branch": "AI & ML",
+      "bio": "ML Engineer at Flipkart. Class of 2023. Ask me about ML projects and internships.",
+      "company": "Flipkart",
+      "domain": "ML Engineer",
+      "skills": [
+        "Machine Learning",
+        "Data Analysis",
+        "Backend"
+      ],
+      "openTo": [
+        "Project guidance",
+        "Internships",
+        "Resume review"
+      ],
+      "interests": [
+        "Football",
+        "Gaming"
+      ]
+    },
+    {
+      "username": "aditi_verma",
+      "name": "Aditi Verma",
+      "branch": "Electronics & Communication",
+      "bio": "MS in ECE at Georgia Tech. Class of 2024. Happy to talk GRE, SOPs and research.",
+      "company": "Georgia Tech",
+      "domain": "MS Student, Robotics",
+      "skills": [
+        "Research",
+        "Robotics",
+        "Embedded/IoT"
+      ],
+      "openTo": [
+        "Higher studies",
+        "Project guidance"
+      ],
+      "interests": [
+        "Space",
+        "Music"
+      ]
+    },
+    {
+      "username": "karan_mehta",
+      "name": "Karan Mehta",
+      "branch": "Mechanical",
+      "bio": "Founder of an EdTech startup (seed funded). Class of 2021. Startups, product and pitching.",
+      "company": "LearnLoop (Founder)",
+      "domain": "Founder & CEO",
+      "skills": [
+        "Project Management",
+        "Marketing",
+        "Public Speaking"
+      ],
+      "openTo": [
+        "Project guidance",
+        "Internships"
+      ],
+      "interests": [
+        "Startups",
+        "Cricket"
+      ]
+    }
+  ],
+  "courses": [
+    {
+      "code": "PHY101",
+      "title": "Mechanics",
+      "subject": "Physics",
+      "teacher": "ananya_rao",
+      "description": "Motion, forces, energy and momentum for first-year engineers.",
+      "schedule": "Mon, Wed 9:00 AM · LH-201",
+      "students": [
+        "aarav_sharma",
+        "diya_menon",
+        "arjun_das",
+        "nikhil_rao",
+        "meghna_bose"
+      ],
+      "joinCode": "XSKNU6"
+    },
+    {
+      "code": "PHY201",
+      "title": "Electromagnetism",
+      "subject": "Physics",
+      "teacher": "ananya_rao",
+      "description": "Circuits, magnetism and electromagnetic induction.",
+      "schedule": "Tue, Thu 11:00 AM · LH-305",
+      "students": [
+        "rohan_kulkarni",
+        "sneha_reddy",
+        "tanvi_joshi",
+        "priya_subramanian"
+      ],
+      "joinCode": "JN3QCG"
+    },
+    {
+      "code": "MAT101",
+      "title": "Calculus I",
+      "subject": "Math",
+      "teacher": "karthik_iyer",
+      "description": "Limits, derivatives and their applications.",
+      "schedule": "Mon, Thu 2:00 PM · LH-102",
+      "students": [
+        "aarav_sharma",
+        "diya_menon",
+        "arjun_das",
+        "meghna_bose",
+        "nikhil_rao"
+      ],
+      "joinCode": "835WAM"
+    },
+    {
+      "code": "MAT205",
+      "title": "Linear Algebra",
+      "subject": "Math",
+      "teacher": "karthik_iyer",
+      "description": "Vectors, matrices and transformations, with applications to graphics and AI.",
+      "schedule": "Wed, Fri 10:00 AM · LH-210",
+      "students": [
+        "rohan_kulkarni",
+        "sneha_reddy",
+        "vikram_singh",
+        "priya_subramanian",
+        "ishaan_patel",
+        "tanvi_joshi"
+      ],
+      "joinCode": "UHMCR4"
+    },
+    {
+      "code": "CHE101",
+      "title": "General Chemistry",
+      "subject": "Chemistry",
+      "teacher": "meera_nair",
+      "description": "Atoms, bonding, reactions and the periodic table.",
+      "schedule": "Tue, Fri 9:00 AM · Chem Lab 1",
+      "students": [
+        "aarav_sharma",
+        "arjun_das",
+        "sneha_reddy",
+        "kavya_gowda",
+        "meghna_bose"
+      ],
+      "joinCode": "Q7GHHZ"
+    },
+    {
+      "code": "BIO110",
+      "title": "Cell Biology & Genetics",
+      "subject": "Biology",
+      "teacher": "farhan_ali",
+      "description": "Cells, DNA, genes and inheritance.",
+      "schedule": "Mon, Wed 3:00 PM · Bio Block 2",
+      "students": [
+        "diya_menon",
+        "kavya_gowda",
+        "meghna_bose",
+        "vikram_singh"
+      ],
+      "joinCode": "CTC9G3"
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "phy101-q1",
+      "course": "PHY101",
+      "subject": "Physics",
+      "name": "Newton's Laws Check",
+      "description": "Five quick questions on inertia, F = ma and action-reaction.",
+      "questions": [
+        {
+          "text": "A passenger lurches forward when a bus brakes suddenly. Which law explains this?",
+          "answers": [
+            "Newton's first law (inertia)",
+            "Newton's second law",
+            "Newton's third law",
+            "Law of gravitation"
+          ],
+          "correct": 0
+        },
+        {
+          "text": "A 2 kg ball accelerates at 3 m/s². What net force acts on it?",
+          "answers": [
+            "1.5 N",
+            "5 N",
+            "6 N",
+            "9 N"
+          ],
+          "correct": 2
+        },
+        {
+          "text": "The same force acts on a 1 kg and a 4 kg trolley. How does the 4 kg trolley's acceleration compare?",
+          "answers": [
+            "4 times larger",
+            "The same",
+            "Half as large",
+            "One quarter as large"
+          ],
+          "correct": 3
+        },
+        {
+          "text": "A rocket moves upward because:",
+          "answers": [
+            "Air pushes it from below",
+            "Exhaust gases push back on the rocket",
+            "Gravity is switched off in space",
+            "Its mass increases"
+          ],
+          "correct": 1
+        },
+        {
+          "text": "What is the SI unit of force?",
+          "answers": [
+            "Joule",
+            "Watt",
+            "Newton",
+            "Pascal"
+          ],
+          "correct": 2
+        }
+      ]
+    },
+    {
+      "id": "phy101-q2",
+      "course": "PHY101",
+      "subject": "Physics",
+      "name": "Work & Energy Sprint",
+      "description": "Work, kinetic and potential energy, and power.",
+      "questions": [
+        {
+          "text": "You push a wall with 100 N but it does not move. How much work do you do on the wall?",
+          "answers": [
+            "100 J",
+            "0 J",
+            "50 J",
+            "It depends on time"
+          ],
+          "correct": 1
+        },
+        {
+          "text": "If an object's speed doubles, its kinetic energy becomes:",
+          "answers": [
+            "Double",
+            "The same",
+            "Four times",
+            "Half"
+          ],
+          "correct": 2
+        },
+        {
+          "text": "A 2 kg book is lifted 5 m (g = 10 m/s²). Its gain in potential energy is:",
+          "answers": [
+            "10 J",
+            "50 J",
+            "100 J",
+            "20 J"
+          ],
+          "correct": 2
+        },
+        {
+          "text": "1 watt equals:",
+          "answers": [
+            "1 joule per second",
+            "1 newton per metre",
+            "1 joule per metre",
+            "1 newton per second"
+          ],
+          "correct": 0
+        },
+        {
+          "text": "At the lowest point of a swing, energy is mostly:",
+          "answers": [
+            "Potential",
+            "Kinetic",
+            "Chemical",
+            "Nuclear"
+          ],
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "id": "phy201-q1",
+      "course": "PHY201",
+      "subject": "Physics",
+      "name": "Circuits & Ohm's Law",
+      "description": "V = IR, series and parallel circuits.",
+      "questions": [
+        {
+          "text": "A 12 V battery is connected to a 4 Ω resistor. What is the current?",
+          "answers": [
+            "48 A",
+            "3 A",
+            "0.33 A",
+            "8 A"
+          ],
+          "correct": 1
+        },
+        {
+          "text": "Two 5 Ω resistors in series have a total resistance of:",
+          "answers": [
+            "2.5 Ω",
+            "5 Ω",
+            "10 Ω",
+            "25 Ω"
+          ],
+          "correct": 2
+        },
+        {
+          "text": "Homes are wired in parallel mainly because:",
+          "answers": [
+            "It uses less wire",
+            "Each appliance gets the full voltage",
+            "It increases resistance",
+            "Current is the same everywhere"
+          ],
+          "correct": 1
+        },
+        {
+          "text": "If resistance doubles at constant voltage, the current:",
+          "answers": [
+            "Doubles",
+            "Halves",
+            "Stays the same",
+            "Becomes zero"
+          ],
+          "correct": 1
+        },
+        {
+          "text": "The unit of resistance is the:",
+          "answers": [
+            "Volt",
+            "Ampere",
+            "Ohm",
+            "Coulomb"
+          ],
+          "correct": 2
+        }
+      ]
+    },
+    {
+      "id": "phy201-q2",
+      "course": "PHY201",
+      "subject": "Physics",
+      "name": "Induction Quiz",
+      "description": "Faraday's law, Lenz's law, generators and transformers.",
+      "questions": [
+        {
+          "text": "A magnet is held still inside a coil. The induced voltage is:",
+          "answers": [
+            "Maximum",
+            "Zero",
+            "Negative",
+            "Alternating"
+          ],
+          "correct": 1
+        },
+        {
+          "text": "Which change increases the induced EMF?",
+          "answers": [
+            "Moving the magnet more slowly",
+            "Using fewer turns of wire",
+            "Moving the magnet faster",
+            "Using a weaker magnet"
+          ],
+          "correct": 2
+        },
+        {
+          "text": "Lenz's law says the induced current:",
+          "answers": [
+            "Opposes the change that caused it",
+            "Supports the change",
+            "Is always zero",
+            "Flows only in DC circuits"
+          ],
+          "correct": 0
+        },
+        {
+          "text": "A generator converts:",
+          "answers": [
+            "Electrical energy to mechanical",
+            "Mechanical energy to electrical",
+            "Heat to light",
+            "Chemical energy to nuclear"
+          ],
+          "correct": 1
+        },
+        {
+          "text": "Transformers work only with:",
+          "answers": [
+            "Direct current",
+            "Alternating current",
+            "Static charge",
+            "Batteries"
+          ],
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "id": "mat101-q1",
+      "course": "MAT101",
+      "subject": "Math",
+      "name": "Derivatives Warm-up",
+      "description": "Rates of change and the power rule.",
+      "questions": [
+        {
+          "text": "What is d/dx of x³?",
+          "answers": [
+            "x²",
+            "3x²",
+            "3x³",
+            "x⁴/4"
+          ],
+          "correct": 1
+        },
+        {
+          "text": "Geometrically, the derivative at a point is the:",
+          "answers": [
+            "Area under the curve",
+            "Slope of the tangent",
+            "y-intercept",
+            "Length of the curve"
+          ],
+          "correct": 1
+        },
+        {
+          "text": "Position s(t) = t². What is the velocity at t = 3 s?",
+          "answers": [
+            "3 m/s",
+            "6 m/s",
+            "9 m/s",
+            "2 m/s"
+          ],
+          "correct": 1
+        },
+        {
+          "text": "The derivative of a constant, like 7, is:",
+          "answers": [
+            "7",
+            "1",
+            "0",
+            "x"
+          ],
+          "correct": 2
+        },
+        {
+          "text": "Machine learning models are trained using:",
+          "answers": [
+            "Gradient descent, which uses derivatives",
+            "Only addition",
+            "Random guessing",
+            "Integration by parts"
+          ],
+          "correct": 0
+        }
+      ]
+    },
+    {
+      "id": "mat101-q2",
+      "course": "MAT101",
+      "subject": "Math",
+      "name": "Limits Practice",
+      "description": "Approaching values and one-sided limits.",
+      "questions": [
+        {
+          "text": "What is the limit of (x + 3) as x → 2?",
+          "answers": [
+            "2",
+            "3",
+            "5",
+            "6"
+          ],
+          "correct": 2
+        },
+        {
+          "text": "lim (x→1) of (x² − 1)/(x − 1) equals:",
+          "answers": [
+            "0",
+            "1",
+            "2",
+            "Undefined"
+          ],
+          "correct": 2
+        },
+        {
+          "text": "A limit exists at a point only if:",
+          "answers": [
+            "The function is defined there",
+            "Left and right limits agree",
+            "The graph is a straight line",
+            "x is positive"
+          ],
+          "correct": 1
+        },
+        {
+          "text": "The derivative is defined as a limit as the gap h approaches:",
+          "answers": [
+            "1",
+            "Infinity",
+            "0",
+            "−1"
+          ],
+          "correct": 2
+        },
+        {
+          "text": "Plugging x = 1 into (x² − 1)/(x − 1) gives:",
+          "answers": [
+            "2",
+            "0/0",
+            "1",
+            "0"
+          ],
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "id": "mat205-q1",
+      "course": "MAT205",
+      "subject": "Math",
+      "name": "Vectors & Matrices Basics",
+      "description": "Vector length, addition and matrix multiplication.",
+      "questions": [
+        {
+          "text": "What is the length of the vector (3, 4)?",
+          "answers": [
+            "5",
+            "7",
+            "12",
+            "25"
+          ],
+          "correct": 0
+        },
+        {
+          "text": "(1, 2) + (3, 1) equals:",
+          "answers": [
+            "(3, 2)",
+            "(4, 3)",
+            "(2, 1)",
+            "(4, 2)"
+          ],
+          "correct": 1
+        },
+        {
+          "text": "[[2, 0], [0, 3]] × (1, 1) equals:",
+          "answers": [
+            "(2, 3)",
+            "(3, 2)",
+            "(1, 1)",
+            "(5, 0)"
+          ],
+          "correct": 0
+        },
+        {
+          "text": "A 2×2 matrix can do all of these to a 2D vector EXCEPT:",
+          "answers": [
+            "Rotate it",
+            "Stretch it",
+            "Shear it",
+            "Move it without changing (0, 0)"
+          ],
+          "correct": 3
+        },
+        {
+          "text": "Neural networks mostly rely on:",
+          "answers": [
+            "Matrix multiplication",
+            "Prime factorisation",
+            "Long division",
+            "Geometry proofs"
+          ],
+          "correct": 0
+        }
+      ]
+    },
+    {
+      "id": "che101-q1",
+      "course": "CHE101",
+      "subject": "Chemistry",
+      "name": "Atoms & Bonds",
+      "description": "Atomic structure and chemical bonding.",
+      "questions": [
+        {
+          "text": "The atomic number of an element equals its number of:",
+          "answers": [
+            "Neutrons",
+            "Protons",
+            "Electrons + neutrons",
+            "Shells"
+          ],
+          "correct": 1
+        },
+        {
+          "text": "Carbon-12 and Carbon-14 differ in their number of:",
+          "answers": [
+            "Protons",
+            "Electrons",
+            "Neutrons",
+            "Shells"
+          ],
+          "correct": 2
+        },
+        {
+          "text": "Table salt (NaCl) is held together by:",
+          "answers": [
+            "Covalent bonds",
+            "Ionic bonds",
+            "Metallic bonds",
+            "Hydrogen bonds only"
+          ],
+          "correct": 1
+        },
+        {
+          "text": "In water, oxygen and hydrogen:",
+          "answers": [
+            "Share electrons (covalent)",
+            "Transfer electrons (ionic)",
+            "Do not bond",
+            "Share protons"
+          ],
+          "correct": 0
+        },
+        {
+          "text": "Water dissolves salt well because water is:",
+          "answers": [
+            "Non-polar",
+            "Polar",
+            "Metallic",
+            "Radioactive"
+          ],
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "id": "bio110-q1",
+      "course": "BIO110",
+      "subject": "Biology",
+      "name": "Cells & DNA",
+      "description": "Cell theory, organelles and DNA basics.",
+      "questions": [
+        {
+          "text": "Which organelle releases energy as ATP?",
+          "answers": [
+            "Nucleus",
+            "Mitochondria",
+            "Cell membrane",
+            "Ribosome"
+          ],
+          "correct": 1
+        },
+        {
+          "text": "Bacteria are:",
+          "answers": [
+            "Eukaryotes",
+            "Prokaryotes",
+            "Viruses",
+            "Fungi"
+          ],
+          "correct": 1
+        },
+        {
+          "text": "In DNA, adenine (A) pairs with:",
+          "answers": [
+            "Cytosine",
+            "Guanine",
+            "Thymine",
+            "Uracil"
+          ],
+          "correct": 2
+        },
+        {
+          "text": "Copying a gene into mRNA is called:",
+          "answers": [
+            "Translation",
+            "Replication",
+            "Transcription",
+            "Mutation"
+          ],
+          "correct": 2
+        },
+        {
+          "text": "Ribosomes read mRNA in groups of three bases called:",
+          "answers": [
+            "Codons",
+            "Genes",
+            "Chromosomes",
+            "Alleles"
+          ],
+          "correct": 0
+        }
+      ]
+    }
+  ],
+  "bytes": [
+    {
+      "subject": "Physics",
+      "topic": "Inertia",
+      "title": "Why you lurch in a braking bus",
+      "cards": [
+        {
+          "emoji": "🚌",
+          "heading": "Ever lurched forward?",
+          "body": "The bus brakes hard and you fly forward, but nobody pushed you. So what happened?"
+        },
+        {
+          "emoji": "🪨",
+          "heading": "Inertia",
+          "body": "Objects keep doing what they were doing. Your body was moving at bus speed and wants to keep moving."
+        },
+        {
+          "emoji": "🛑",
+          "heading": "The bus stopped, you didn't",
+          "body": "The brakes act on the bus, not on you. Your seat belt or the handle supplies the force that stops you."
+        },
+        {
+          "emoji": "💡",
+          "heading": "Takeaway",
+          "body": "No unbalanced force means no change in motion. That's Newton's first law."
+        }
+      ],
+      "question": {
+        "question": "Why does a passenger lurch forward when a bus brakes?",
+        "options": [
+          "The bus pushes them forward",
+          "Their body tends to keep moving (inertia)",
+          "Gravity increases",
+          "Air pushes them"
+        ],
+        "correctIndex": 1,
+        "explanation": "Inertia: the body keeps moving until a force (seat belt, handle) stops it."
+      }
+    },
+    {
+      "subject": "Physics",
+      "topic": "Newton's second law",
+      "title": "F = ma in one cricket shot",
+      "cards": [
+        {
+          "emoji": "🏏",
+          "heading": "Same bat, different hits",
+          "body": "Why does a firmer push of the bat send the ball faster?"
+        },
+        {
+          "emoji": "➗",
+          "heading": "F = m × a",
+          "body": "More force gives more acceleration. A heavier object needs more force for the same acceleration."
+        },
+        {
+          "emoji": "⚖️",
+          "heading": "Mass matters",
+          "body": "Push a cricket ball and a bowling ball with the same force: the lighter cricket ball accelerates far more."
+        },
+        {
+          "emoji": "💡",
+          "heading": "Takeaway",
+          "body": "Acceleration = force ÷ mass. Double the force, double the acceleration."
+        }
+      ],
+      "question": {
+        "question": "The same force acts on two balls. Ball B has twice the mass of ball A. B's acceleration is:",
+        "options": [
+          "Twice A's",
+          "Equal to A's",
+          "Half of A's",
+          "Four times A's"
+        ],
+        "correctIndex": 2,
+        "explanation": "a = F/m, so doubling mass halves acceleration."
+      }
+    },
+    {
+      "subject": "Physics",
+      "topic": "Ohm's law",
+      "title": "Ohm's law is traffic",
+      "cards": [
+        {
+          "emoji": "🚗",
+          "heading": "Think of traffic",
+          "body": "Cars are charges. The flow of cars past a point is the current."
+        },
+        {
+          "emoji": "⬆️",
+          "heading": "Voltage is the push",
+          "body": "A steeper road (more voltage) makes cars flow faster: more current."
+        },
+        {
+          "emoji": "🚧",
+          "heading": "Resistance is the bottleneck",
+          "body": "Narrow lanes (more resistance) slow the flow: less current."
+        },
+        {
+          "emoji": "💡",
+          "heading": "Takeaway",
+          "body": "V = I × R. For a 12 V battery and 4 Ω, I = 3 A."
+        }
+      ],
+      "question": {
+        "question": "A 9 V battery drives current through a 3 Ω resistor. The current is:",
+        "options": [
+          "27 A",
+          "3 A",
+          "6 A",
+          "0.33 A"
+        ],
+        "correctIndex": 1,
+        "explanation": "I = V/R = 9/3 = 3 A."
+      }
+    },
+    {
+      "subject": "Physics",
+      "topic": "Electromagnetic induction",
+      "title": "How a magnet makes electricity",
+      "cards": [
+        {
+          "emoji": "🧲",
+          "heading": "Move a magnet",
+          "body": "Push a magnet into a coil of wire and a meter flickers. Stop moving, and it drops to zero."
+        },
+        {
+          "emoji": "🔁",
+          "heading": "Change is the key",
+          "body": "Only a CHANGING magnetic field induces voltage. Faster change gives more voltage."
+        },
+        {
+          "emoji": "🌬️",
+          "heading": "Power stations",
+          "body": "Wind, water or steam spins coils in magnets: that's how most electricity is made."
+        },
+        {
+          "emoji": "💡",
+          "heading": "Takeaway",
+          "body": "Faraday's law: induced EMF depends on how fast the magnetic flux changes."
+        }
+      ],
+      "question": {
+        "question": "A magnet rests motionless inside a coil. The induced voltage is:",
+        "options": [
+          "Very large",
+          "Zero",
+          "Equal to the battery voltage",
+          "Negative"
+        ],
+        "correctIndex": 1,
+        "explanation": "No change in flux means no induced voltage."
+      }
+    },
+    {
+      "subject": "Math",
+      "topic": "Derivatives",
+      "title": "Your speedometer does calculus",
+      "cards": [
+        {
+          "emoji": "🏍️",
+          "heading": "Average vs right now",
+          "body": "100 km in 2 hours is 50 km/h on average, but your speed changed every second."
+        },
+        {
+          "emoji": "📈",
+          "heading": "Derivative = instant rate",
+          "body": "The derivative tells you how fast something changes at one exact moment."
+        },
+        {
+          "emoji": "📐",
+          "heading": "On a graph",
+          "body": "It's the slope of the tangent line: steep means fast change, flat means no change."
+        },
+        {
+          "emoji": "💡",
+          "heading": "Takeaway",
+          "body": "Speedometer reading = derivative of distance with respect to time."
+        }
+      ],
+      "question": {
+        "question": "The derivative of a function at a point gives the:",
+        "options": [
+          "Area under the curve",
+          "Slope of the tangent there",
+          "Maximum value",
+          "y-intercept"
+        ],
+        "correctIndex": 1,
+        "explanation": "Derivative = instantaneous rate of change = slope of the tangent."
+      }
+    },
+    {
+      "subject": "Math",
+      "topic": "Power rule",
+      "title": "The power rule in 60 seconds",
+      "cards": [
+        {
+          "emoji": "⚡",
+          "heading": "One rule, many problems",
+          "body": "d/dx of xⁿ = n·xⁿ⁻¹. Bring the power down, reduce it by one."
+        },
+        {
+          "emoji": "2️⃣",
+          "heading": "Example",
+          "body": "x² becomes 2x. x³ becomes 3x². x¹⁰ becomes 10x⁹."
+        },
+        {
+          "emoji": "0️⃣",
+          "heading": "Constants",
+          "body": "A constant never changes, so its derivative is 0."
+        },
+        {
+          "emoji": "💡",
+          "heading": "Takeaway",
+          "body": "Power rule + constant rule handle most polynomials."
+        }
+      ],
+      "question": {
+        "question": "What is d/dx of x⁵?",
+        "options": [
+          "5x⁴",
+          "x⁴",
+          "5x⁵",
+          "4x⁵"
+        ],
+        "correctIndex": 0,
+        "explanation": "Bring down 5 and reduce the power: 5x⁴."
+      }
+    },
+    {
+      "subject": "Math",
+      "topic": "Limits",
+      "title": "0/0 isn't the end",
+      "cards": [
+        {
+          "emoji": "🤔",
+          "heading": "Stuck at 0/0?",
+          "body": "(x² − 1)/(x − 1) at x = 1 gives 0/0. Is the answer undefined?"
+        },
+        {
+          "emoji": "✂️",
+          "heading": "Simplify first",
+          "body": "x² − 1 = (x − 1)(x + 1). Cancel (x − 1) to get x + 1."
+        },
+        {
+          "emoji": "🎯",
+          "heading": "Approach, don't arrive",
+          "body": "As x → 1, x + 1 → 2. The limit is 2 even though f(1) itself is undefined."
+        },
+        {
+          "emoji": "💡",
+          "heading": "Takeaway",
+          "body": "A limit is where the function is heading, not where it lands."
+        }
+      ],
+      "question": {
+        "question": "lim (x→1) of (x² − 1)/(x − 1) is:",
+        "options": [
+          "0",
+          "Undefined",
+          "2",
+          "1"
+        ],
+        "correctIndex": 2,
+        "explanation": "Simplifies to x + 1, which approaches 2."
+      }
+    },
+    {
+      "subject": "Math",
+      "topic": "Vectors",
+      "title": "Vectors: arrows with attitude",
+      "cards": [
+        {
+          "emoji": "➡️",
+          "heading": "Size + direction",
+          "body": "Speed is a number; velocity is a vector because it has a direction too."
+        },
+        {
+          "emoji": "📏",
+          "heading": "Length",
+          "body": "Vector (3, 4) has length √(9 + 16) = 5. Pythagoras in disguise."
+        },
+        {
+          "emoji": "➕",
+          "heading": "Adding",
+          "body": "Add matching parts: (1, 2) + (3, 1) = (4, 3)."
+        },
+        {
+          "emoji": "💡",
+          "heading": "Takeaway",
+          "body": "Games, physics engines and AI all run on vectors."
+        }
+      ],
+      "question": {
+        "question": "The length of vector (6, 8) is:",
+        "options": [
+          "14",
+          "10",
+          "48",
+          "7"
+        ],
+        "correctIndex": 1,
+        "explanation": "√(36 + 64) = √100 = 10."
+      }
+    },
+    {
+      "subject": "Chemistry",
+      "topic": "Atomic structure",
+      "title": "What decides an element?",
+      "cards": [
+        {
+          "emoji": "⚛️",
+          "heading": "Inside an atom",
+          "body": "Protons (+) and neutrons sit in the nucleus; electrons (−) move around it."
+        },
+        {
+          "emoji": "🔢",
+          "heading": "Atomic number",
+          "body": "The number of protons decides the element. 6 protons is always carbon."
+        },
+        {
+          "emoji": "🧪",
+          "heading": "Isotopes",
+          "body": "Same protons, different neutrons: Carbon-12 and Carbon-14."
+        },
+        {
+          "emoji": "💡",
+          "heading": "Takeaway",
+          "body": "Change the protons and you change the element."
+        }
+      ],
+      "question": {
+        "question": "Which number identifies an element?",
+        "options": [
+          "Neutron number",
+          "Mass number",
+          "Proton number",
+          "Shell number"
+        ],
+        "correctIndex": 2,
+        "explanation": "The atomic number (protons) defines the element."
+      }
+    },
+    {
+      "subject": "Chemistry",
+      "topic": "Chemical bonding",
+      "title": "Give or share? Ionic vs covalent",
+      "cards": [
+        {
+          "emoji": "🎁",
+          "heading": "Ionic: give",
+          "body": "Sodium gives an electron to chlorine. Opposite charges attract: table salt."
+        },
+        {
+          "emoji": "🤝",
+          "heading": "Covalent: share",
+          "body": "In water, oxygen shares electron pairs with two hydrogens."
+        },
+        {
+          "emoji": "8️⃣",
+          "heading": "Why bond at all?",
+          "body": "Atoms are most stable with 8 outer electrons: the octet rule."
+        },
+        {
+          "emoji": "💡",
+          "heading": "Takeaway",
+          "body": "Ionic = transfer electrons; covalent = share electrons."
+        }
+      ],
+      "question": {
+        "question": "In a covalent bond, atoms:",
+        "options": [
+          "Transfer electrons",
+          "Share electron pairs",
+          "Share protons",
+          "Lose neutrons"
+        ],
+        "correctIndex": 1,
+        "explanation": "Covalent bonds form by sharing electron pairs."
+      }
+    },
+    {
+      "subject": "Chemistry",
+      "topic": "Polarity",
+      "title": "Why water dissolves salt",
+      "cards": [
+        {
+          "emoji": "💧",
+          "heading": "Water is lopsided",
+          "body": "Oxygen pulls shared electrons harder, so it's slightly negative and the hydrogens slightly positive."
+        },
+        {
+          "emoji": "🧲",
+          "heading": "Opposites attract",
+          "body": "Water's charged ends tug Na⁺ and Cl⁻ ions apart from the crystal."
+        },
+        {
+          "emoji": "🧂",
+          "heading": "Dissolving",
+          "body": "Each ion gets surrounded by water molecules and drifts away."
+        },
+        {
+          "emoji": "💡",
+          "heading": "Takeaway",
+          "body": "Polar solvents dissolve ionic compounds: 'like dissolves like'."
+        }
+      ],
+      "question": {
+        "question": "Water dissolves salt well mainly because water is:",
+        "options": [
+          "Polar",
+          "Metallic",
+          "Non-polar",
+          "Acidic"
+        ],
+        "correctIndex": 0,
+        "explanation": "Water's partial charges pull ions out of the crystal."
+      }
+    },
+    {
+      "subject": "Biology",
+      "topic": "Cell organelles",
+      "title": "The cell is a company",
+      "cards": [
+        {
+          "emoji": "🏢",
+          "heading": "A tiny company",
+          "body": "Each organelle is a department with one job."
+        },
+        {
+          "emoji": "🧠",
+          "heading": "Nucleus = head office",
+          "body": "Stores the DNA and decides which proteins get made."
+        },
+        {
+          "emoji": "🔋",
+          "heading": "Mitochondria = power plant",
+          "body": "Releases energy from food as ATP."
+        },
+        {
+          "emoji": "🚪",
+          "heading": "Membrane = security gate",
+          "body": "Controls what enters and leaves the cell."
+        }
+      ],
+      "question": {
+        "question": "Which organelle is the cell's 'power plant'?",
+        "options": [
+          "Nucleus",
+          "Mitochondria",
+          "Membrane",
+          "Vacuole"
+        ],
+        "correctIndex": 1,
+        "explanation": "Mitochondria release energy as ATP."
+      }
+    },
+    {
+      "subject": "Biology",
+      "topic": "DNA",
+      "title": "DNA's zip code: A–T, G–C",
+      "cards": [
+        {
+          "emoji": "🧬",
+          "heading": "A twisted ladder",
+          "body": "DNA is a double helix; the rungs are pairs of bases."
+        },
+        {
+          "emoji": "🔤",
+          "heading": "Base pairs",
+          "body": "A always pairs with T, and G always pairs with C."
+        },
+        {
+          "emoji": "🪞",
+          "heading": "One strand predicts the other",
+          "body": "If one strand reads A-G-C, the partner reads T-C-G."
+        },
+        {
+          "emoji": "💡",
+          "heading": "Takeaway",
+          "body": "Base pairing is why DNA can be copied so accurately."
+        }
+      ],
+      "question": {
+        "question": "If one DNA strand reads A-T-G, the partner strand reads:",
+        "options": [
+          "A-T-G",
+          "T-A-C",
+          "G-C-A",
+          "U-A-C"
+        ],
+        "correctIndex": 1,
+        "explanation": "A↔T and G↔C, so A-T-G pairs with T-A-C."
+      }
+    },
+    {
+      "subject": "Biology",
+      "topic": "Protein synthesis",
+      "title": "From gene to protein",
+      "cards": [
+        {
+          "emoji": "📜",
+          "heading": "Step 1: Transcription",
+          "body": "A gene's DNA is copied into messenger RNA inside the nucleus."
+        },
+        {
+          "emoji": "🏭",
+          "heading": "Step 2: Translation",
+          "body": "Ribosomes read the mRNA three bases (one codon) at a time."
+        },
+        {
+          "emoji": "🔗",
+          "heading": "Building the chain",
+          "body": "Each codon adds one amino acid; the chain folds into a protein."
+        },
+        {
+          "emoji": "💡",
+          "heading": "Takeaway",
+          "body": "DNA → RNA → protein: the central dogma."
+        }
+      ],
+      "question": {
+        "question": "Copying DNA into mRNA is called:",
+        "options": [
+          "Translation",
+          "Transcription",
+          "Replication",
+          "Mutation"
+        ],
+        "correctIndex": 1,
+        "explanation": "Transcription makes mRNA; translation makes protein."
+      }
+    }
+  ],
+  "clipBytes": [
+    {
+      "lesson": "phy101-newton",
+      "fromSegment": 3,
+      "toSegment": 6,
+      "title": "Inertia explained in 25 seconds",
+      "topic": "Inertia",
+      "question": {
+        "question": "According to the clip, why do you lurch forward when a bus brakes?",
+        "options": [
+          "The bus pushes you",
+          "Your body keeps moving due to inertia",
+          "The road tilts",
+          "Air resistance"
+        ],
+        "correctIndex": 1,
+        "explanation": "The bus stops but your body tends to keep moving: inertia."
+      }
+    },
+    {
+      "lesson": "phy201-ohm",
+      "fromSegment": 4,
+      "toSegment": 8,
+      "title": "Ohm's law with a worked example",
+      "topic": "Ohm's law",
+      "question": {
+        "question": "In the clip's example, a 12 V battery and a 4 Ω resistor give a current of:",
+        "options": [
+          "48 A",
+          "3 A",
+          "16 A",
+          "0.5 A"
+        ],
+        "correctIndex": 1,
+        "explanation": "I = V/R = 12/4 = 3 A."
+      }
+    },
+    {
+      "lesson": "mat101-derivative",
+      "fromSegment": 3,
+      "toSegment": 7,
+      "title": "Derivatives as instant speed",
+      "topic": "Derivatives",
+      "question": {
+        "question": "What does a derivative measure?",
+        "options": [
+          "Total distance",
+          "Average speed over a trip",
+          "The instant rate of change",
+          "The area under a graph"
+        ],
+        "correctIndex": 2,
+        "explanation": "A derivative is the instantaneous rate of change."
+      }
+    },
+    {
+      "lesson": "che101-bonding",
+      "fromSegment": 3,
+      "toSegment": 7,
+      "title": "Ionic vs covalent in 30 seconds",
+      "topic": "Chemical bonding",
+      "question": {
+        "question": "Sodium chloride (table salt) forms by:",
+        "options": [
+          "Sharing electrons",
+          "Transferring an electron from sodium to chlorine",
+          "Sharing protons",
+          "Nuclear fusion"
+        ],
+        "correctIndex": 1,
+        "explanation": "Sodium gives an electron to chlorine: an ionic bond."
+      }
+    },
+    {
+      "lesson": "bio110-dna",
+      "fromSegment": 2,
+      "toSegment": 6,
+      "title": "Base pairing made easy",
+      "topic": "DNA",
+      "question": {
+        "question": "Guanine (G) pairs with:",
+        "options": [
+          "Adenine",
+          "Thymine",
+          "Cytosine",
+          "Uracil"
+        ],
+        "correctIndex": 2,
+        "explanation": "G pairs with C; A pairs with T."
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "hackbhasha-2027",
+      "organizer": "karthik_iyer",
+      "title": "HackBhasha 2027: 24-hour Hackathon",
+      "type": "Hackathon",
+      "startInDays": 10,
+      "lengthDays": 1,
+      "deadlineInDays": 7,
+      "venue": "Main Auditorium + Online",
+      "link": "",
+      "teamSize": {
+        "min": 3,
+        "max": 4
+      },
+      "requiredSkills": [
+        "Frontend",
+        "Backend",
+        "Machine Learning",
+        "UI/UX Design"
+      ],
+      "tags": [
+        "Startups",
+        "Gaming"
+      ],
+      "status": "open",
+      "description": "Build tech for Bharat in 24 hours! Tracks: vernacular learning, agri-tech and smart campus. Prizes worth ₹1,00,000, mentorship from alumni at Google and Flipkart, and free food all night.\n\nNo team? Choose \"Find me a team\" and we'll match you with complementary skills.",
+      "applicants": [
+        [
+          "aarav_sharma",
+          "match"
+        ],
+        [
+          "sneha_reddy",
+          "match"
+        ],
+        [
+          "vikram_singh",
+          "match"
+        ],
+        [
+          "tanvi_joshi",
+          "match"
+        ],
+        [
+          "rohan_kulkarni",
+          "match"
+        ],
+        [
+          "diya_menon",
+          "match"
+        ],
+        [
+          "ishaan_patel",
+          "match"
+        ],
+        [
+          "arjun_das",
+          "match"
+        ],
+        [
+          "priya_subramanian",
+          "match"
+        ],
+        [
+          "nikhil_rao",
+          "team",
+          "Pit Crew",
+          "Rohan's friends from Mech"
+        ]
+      ]
+    },
+    {
+      "id": "sih-internal-2026",
+      "organizer": "ananya_rao",
+      "title": "Smart India Hackathon: Internal Selection Round",
+      "type": "Hackathon",
+      "startInDays": 4,
+      "lengthDays": 1,
+      "deadlineInDays": 1,
+      "venue": "Innovation Lab",
+      "link": "",
+      "teamSize": {
+        "min": 4,
+        "max": 4
+      },
+      "requiredSkills": [
+        "Embedded/IoT",
+        "Backend",
+        "Frontend",
+        "Data Analysis"
+      ],
+      "tags": [
+        "Space",
+        "Startups"
+      ],
+      "status": "teams-formed",
+      "description": "Internal round to pick the college's teams for SIH 2027. Teams were matched by skill; please confirm your team below.",
+      "applicants": [
+        [
+          "aarav_sharma",
+          "match"
+        ],
+        [
+          "arjun_das",
+          "match"
+        ],
+        [
+          "sneha_reddy",
+          "match"
+        ],
+        [
+          "priya_subramanian",
+          "match"
+        ],
+        [
+          "ishaan_patel",
+          "match"
+        ],
+        [
+          "vikram_singh",
+          "match"
+        ],
+        [
+          "tanvi_joshi",
+          "match"
+        ],
+        [
+          "rohan_kulkarni",
+          "match"
+        ]
+      ],
+      "teams": [
+        {
+          "members": [
+            "aarav_sharma",
+            "arjun_das",
+            "sneha_reddy",
+            "priya_subramanian"
+          ],
+          "explanation": "Aarav brings frontend, Arjun the IoT hardware, Sneha the backend and Priya the data analysis: every required skill is covered.",
+          "responses": {
+            "arjun_das": "accepted",
+            "sneha_reddy": "accepted"
+          }
+        },
+        {
+          "members": [
+            "ishaan_patel",
+            "vikram_singh",
+            "tanvi_joshi",
+            "rohan_kulkarni"
+          ],
+          "explanation": "Ishaan covers backend, Vikram the data analysis and Tanvi the frontend; Rohan's electronics background can take on the IoT side.",
+          "responses": {
+            "ishaan_patel": "accepted",
+            "vikram_singh": "accepted",
+            "tanvi_joshi": "accepted"
+          }
+        }
+      ]
+    },
+    {
+      "id": "iot-workshop",
+      "organizer": "ananya_rao",
+      "title": "Workshop: Build an IoT Weather Station with ESP32",
+      "type": "Workshop",
+      "startInDays": 6,
+      "lengthDays": 0,
+      "deadlineInDays": 5,
+      "venue": "Electronics Lab 3",
+      "link": "",
+      "teamSize": {
+        "min": 1,
+        "max": 2
+      },
+      "requiredSkills": [
+        "Embedded/IoT",
+        "Electronics"
+      ],
+      "tags": [
+        "Space"
+      ],
+      "status": "open",
+      "description": "Hands-on, 3 hours. Wire up an ESP32 with temperature and humidity sensors and stream live data to a dashboard. Kits provided; bring a laptop.",
+      "applicants": [
+        [
+          "arjun_das",
+          "solo"
+        ],
+        [
+          "rohan_kulkarni",
+          "solo"
+        ],
+        [
+          "nikhil_rao",
+          "solo"
+        ]
+      ]
+    },
+    {
+      "id": "alumni-talk-interviews",
+      "organizer": "karthik_iyer",
+      "title": "Alumni Talk: Cracking Product-Company Interviews",
+      "type": "Talk",
+      "startInDays": 3,
+      "lengthDays": 0,
+      "deadlineInDays": 3,
+      "venue": "Seminar Hall A + YouTube Live",
+      "link": "",
+      "teamSize": {
+        "min": 1,
+        "max": 1
+      },
+      "requiredSkills": [
+        "Competitive Coding",
+        "Backend"
+      ],
+      "tags": [
+        "Startups"
+      ],
+      "status": "open",
+      "description": "Sanjana Kapoor (SDE-2, Google, Class of 2022) shares how she prepared for interviews, which DSA topics matter, and how to talk through system design. Live Q&A after the talk.",
+      "applicants": [
+        [
+          "ishaan_patel",
+          "solo"
+        ],
+        [
+          "vikram_singh",
+          "solo"
+        ],
+        [
+          "sneha_reddy",
+          "solo"
+        ],
+        [
+          "tanvi_joshi",
+          "solo"
+        ],
+        [
+          "aarav_sharma",
+          "solo"
+        ]
+      ]
+    },
+    {
+      "id": "codesprint-monsoon-2026",
+      "organizer": "karthik_iyer",
+      "title": "CodeSprint Monsoon 2026",
+      "type": "Competition",
+      "startInDays": -40,
+      "lengthDays": 0,
+      "deadlineInDays": -45,
+      "venue": "CS Labs 1-4",
+      "link": "",
+      "teamSize": {
+        "min": 1,
+        "max": 2
+      },
+      "requiredSkills": [
+        "Competitive Coding"
+      ],
+      "tags": [
+        "Gaming"
+      ],
+      "status": "completed",
+      "description": "Three-hour competitive programming contest with 6 problems.",
+      "resultsSummary": "🥇 Ishaan Patel & Vikram Singh (6/6 solved)\n🥈 Sneha Reddy (5/6)\n🥉 Aarav Sharma & Nikhil Rao (4/6), best first-year team!\n\nProblem editorials are on the CS department drive. Thanks to all 38 participants!",
+      "applicants": [
+        [
+          "ishaan_patel",
+          "team",
+          "Null Pointers",
+          "Vikram"
+        ],
+        [
+          "vikram_singh",
+          "team",
+          "Null Pointers",
+          "Ishaan"
+        ],
+        [
+          "sneha_reddy",
+          "solo"
+        ],
+        [
+          "aarav_sharma",
+          "team",
+          "Byte Me",
+          "Nikhil"
+        ],
+        [
+          "nikhil_rao",
+          "team",
+          "Byte Me",
+          "Aarav"
+        ]
+      ],
+      "xpClaimed": [
+        "ishaan_patel",
+        "vikram_singh",
+        "sneha_reddy",
+        "nikhil_rao"
+      ]
+    }
+  ],
+  "mentorSlots": {
+    "sanjana_kapoor": [
+      [
+        1,
+        19,
+        0,
+        "Mock interview (DSA)",
+        "aarav_sharma"
+      ],
+      [
+        2,
+        19,
+        30,
+        "Resume review",
+        null
+      ],
+      [
+        4,
+        20,
+        0,
+        "Placements prep",
+        null
+      ],
+      [
+        6,
+        11,
+        0,
+        "Mock interview (system design)",
+        null
+      ]
+    ],
+    "rahul_menon": [
+      [
+        1,
+        20,
+        0,
+        "ML project guidance",
+        "sneha_reddy"
+      ],
+      [
+        3,
+        20,
+        0,
+        "Internship hunting",
+        null
+      ],
+      [
+        5,
+        18,
+        30,
+        "Resume review",
+        null
+      ]
+    ],
+    "aditi_verma": [
+      [
+        2,
+        21,
+        0,
+        "MS applications & GRE",
+        null
+      ],
+      [
+        5,
+        21,
+        0,
+        "SOP review",
+        "priya_subramanian"
+      ]
+    ],
+    "karan_mehta": [
+      [
+        3,
+        18,
+        0,
+        "Startup idea feedback",
+        null
+      ],
+      [
+        7,
+        17,
+        0,
+        "Internship at a startup",
+        null
+      ]
+    ],
+    "vikram_singh": [
+      [
+        1,
+        17,
+        0,
+        "ML project ideas",
+        null
+      ],
+      [
+        3,
+        17,
+        30,
+        "First-year doubts",
+        "nikhil_rao"
+      ]
+    ],
+    "priya_subramanian": [
+      [
+        2,
+        16,
+        0,
+        "Maths for ML",
+        null
+      ],
+      [
+        4,
+        16,
+        0,
+        "Research paper basics",
+        null
+      ]
+    ],
+    "ishaan_patel": [
+      [
+        2,
+        18,
+        0,
+        "Resume review",
+        null
+      ],
+      [
+        4,
+        18,
+        0,
+        "Placement prep roadmap",
+        "tanvi_joshi"
+      ]
+    ]
+  },
+  "seniorMentors": {
+    "vikram_singh": {
+      "domain": "AI & ML, 3rd year",
+      "company": "Ex-intern, Fintech startup",
+      "openTo": [
+        "Project guidance",
+        "Internships"
+      ]
+    },
+    "priya_subramanian": {
+      "domain": "ISE, 3rd year",
+      "company": "Research intern, IISc",
+      "openTo": [
+        "Higher studies",
+        "Project guidance"
+      ]
+    },
+    "ishaan_patel": {
+      "domain": "CSE, final year",
+      "company": "Placed at a product startup",
+      "openTo": [
+        "Resume review",
+        "Placements prep",
+        "Mock interview"
+      ]
+    }
+  },
+  "qa": [
+    {
+      "by": "aarav_sharma",
+      "topic": "Projects",
+      "question": "Which first project should I build to learn web development properly?",
+      "details": "I know basic HTML/CSS/JS. Should I learn React now or build something with plain JS first?",
+      "daysAgo": 6,
+      "answers": [
+        [
+          "ishaan_patel",
+          "Build one plain-JS project first (a to-do app with localStorage), then rebuild it in React. You'll actually understand what React solves. After that, a full-stack project with a real database.",
+          9
+        ],
+        [
+          "sanjana_kapoor",
+          "+1 to Ishaan. Also deploy everything you build (Vercel/Netlify are free). A live link on your resume beats 10 tutorials.",
+          7
+        ]
+      ]
+    },
+    {
+      "by": "sneha_reddy",
+      "topic": "Internships",
+      "question": "How do I get an ML internship in 2nd year without prior experience?",
+      "details": "",
+      "daysAgo": 5,
+      "answers": [
+        [
+          "rahul_menon",
+          "Do 2 solid end-to-end projects (data → model → deployed demo) and write a short blog for each. Then cold-email startups with the links. That's how I got mine in 2nd year.",
+          12
+        ],
+        [
+          "vikram_singh",
+          "Kaggle competitions helped me a lot. Even a top 20% finish is a good talking point. Happy to review your project list in office hours!",
+          6
+        ]
+      ]
+    },
+    {
+      "by": "diya_menon",
+      "topic": "Electives",
+      "question": "Is the 'Signals & Systems' elective very math-heavy?",
+      "details": "I'm in ECE and a bit scared of the maths.",
+      "daysAgo": 4,
+      "answers": [
+        [
+          "aditi_verma",
+          "It uses calculus and complex numbers, but mostly as tools. If you're comfortable with integrals and Euler's formula, you'll be fine. Do the practice problems every week; don't leave it for exams.",
+          5
+        ]
+      ]
+    },
+    {
+      "by": "nikhil_rao",
+      "topic": "Campus Life",
+      "question": "How do I join the Formula Student team as a first-year?",
+      "details": "",
+      "daysAgo": 3,
+      "answers": [
+        [
+          "rohan_kulkarni",
+          "Recruitment opens in January. Learn basic CAD (SolidWorks or Fusion 360) before then and bring something you designed to the interview.",
+          4
+        ]
+      ]
+    },
+    {
+      "by": "priya_subramanian",
+      "topic": "Higher Studies",
+      "question": "When should I start preparing for GRE if I want to apply for MS in Fall 2028?",
+      "details": "",
+      "daysAgo": 2,
+      "answers": [
+        [
+          "aditi_verma",
+          "Take the GRE by the end of 3rd-year summer. That leaves your 4th-year first semester for SOPs and LORs. Two to three months of focused prep is usually enough.",
+          8
+        ],
+        [
+          "karan_mehta",
+          "Also start talking to professors now about research projects; a strong LOR matters more than a few extra GRE points.",
+          3
+        ]
+      ]
+    },
+    {
+      "by": "tanvi_joshi",
+      "topic": "Placements",
+      "question": "Do product companies care about CGPA or only skills?",
+      "details": "",
+      "daysAgo": 1,
+      "answers": [
+        [
+          "sanjana_kapoor",
+          "Many companies use a CGPA cutoff (often 7 or 7.5) just to shortlist for the online test. After that, it's all about DSA, projects and how you communicate. Keep your CGPA above the common cutoffs and focus on skills.",
+          10
+        ]
+      ]
+    },
+    {
+      "by": "meghna_bose",
+      "topic": "Exams",
+      "question": "Best way to remember all the organelles and their functions for BIO110?",
+      "details": "",
+      "daysAgo": 0,
+      "answers": []
+    }
+  ],
+  "posts": [
+    {
+      "by": "priya_subramanian",
+      "hoursAgo": 3,
+      "content": "34-day streak on BhashaSTEM today 🔥 Short daily Bytes > all-night cramming. Who's joining me?",
+      "likes": [
+        "aarav_sharma",
+        "sneha_reddy",
+        "vikram_singh",
+        "kavya_gowda",
+        "ishaan_patel"
+      ],
+      "comments": [
+        [
+          "aarav_sharma",
+          "Inspired! I'm at 12, coming for you 😄"
+        ],
+        [
+          "kavya_gowda",
+          "Teach us your ways 🙏"
+        ]
+      ]
+    },
+    {
+      "by": "karthik_iyer",
+      "hoursAgo": 8,
+      "content": "📣 HackBhasha 2027 registrations are open! 24 hours, three tracks, ₹1L in prizes. No team? Pick \"Find me a team\" and we'll match you by skills. Apply from Campus → Events.",
+      "likes": [
+        "sneha_reddy",
+        "tanvi_joshi",
+        "rohan_kulkarni",
+        "diya_menon",
+        "vikram_singh",
+        "arjun_das"
+      ],
+      "comments": [
+        [
+          "tanvi_joshi",
+          "Can first-years join?"
+        ],
+        [
+          "karthik_iyer",
+          "Absolutely, first-years are welcome."
+        ]
+      ]
+    },
+    {
+      "by": "aarav_sharma",
+      "hoursAgo": 20,
+      "content": "Finally understood Newton's laws through a cricket analogy (\"Explain it my way\") 🏏 Virat's cover drive is literally F = ma. Physics is actually fun now.",
+      "likes": [
+        "nikhil_rao",
+        "diya_menon",
+        "ananya_rao",
+        "arjun_das"
+      ],
+      "comments": [
+        [
+          "ananya_rao",
+          "Love this, Aarav! Now try the Work & Energy quiz 😉"
+        ]
+      ]
+    },
+    {
+      "by": "sanjana_kapoor",
+      "hoursAgo": 30,
+      "content": "Opened 4 office-hour slots this week for mock interviews and resume reviews. Juniors, book from Campus → Alumni & Seniors. Bring one specific question!",
+      "likes": [
+        "ishaan_patel",
+        "sneha_reddy",
+        "tanvi_joshi",
+        "aarav_sharma",
+        "vikram_singh"
+      ],
+      "comments": [
+        [
+          "ishaan_patel",
+          "Thank you didi! Booked ✅"
+        ]
+      ]
+    },
+    {
+      "by": "kavya_gowda",
+      "hoursAgo": 44,
+      "content": "Drew the cell as a company for my BIO110 notes 🏢🔋 Nucleus = head office, mitochondria = power plant. Prof. Farhan's Byte inspired this!",
+      "likes": [
+        "meghna_bose",
+        "farhan_ali",
+        "diya_menon"
+      ],
+      "comments": [
+        [
+          "farhan_ali",
+          "Brilliant! Share it with the class 👏"
+        ]
+      ]
+    },
+    {
+      "by": "ishaan_patel",
+      "hoursAgo": 60,
+      "content": "Placed at a product startup 🎉 Thanks to everyone in Ask a Senior who answered my doubts in 2nd year. Paying it forward: I'm mentoring juniors now.",
+      "likes": [
+        "vikram_singh",
+        "sanjana_kapoor",
+        "priya_subramanian",
+        "sneha_reddy",
+        "aarav_sharma",
+        "karan_mehta",
+        "tanvi_joshi"
+      ],
+      "comments": [
+        [
+          "sanjana_kapoor",
+          "Congrats Ishaan! 🚀"
+        ],
+        [
+          "vikram_singh",
+          "Party when? 😄"
+        ]
+      ]
+    },
+    {
+      "by": "meera_nair",
+      "hoursAgo": 80,
+      "content": "New in CHE101: two Bytes on chemical bonding. Give or share? Ionic vs covalent in under a minute each. Try them before Friday's quiz!",
+      "likes": [
+        "arjun_das",
+        "sneha_reddy",
+        "meghna_bose"
+      ],
+      "comments": []
+    },
+    {
+      "by": "rohan_kulkarni",
+      "hoursAgo": 100,
+      "content": "Our line-following robot finally works 🤖 Electromagnetism class + one weekend in the lab = happy motors.",
+      "likes": [
+        "nikhil_rao",
+        "arjun_das",
+        "ananya_rao"
+      ],
+      "comments": [
+        [
+          "nikhil_rao",
+          "Teach me bro!"
+        ]
+      ]
+    }
+  ],
+  "follows": [
+    [
+      "aarav_sharma",
+      "ishaan_patel"
+    ],
+    [
+      "aarav_sharma",
+      "sanjana_kapoor"
+    ],
+    [
+      "aarav_sharma",
+      "priya_subramanian"
+    ],
+    [
+      "aarav_sharma",
+      "nikhil_rao"
+    ],
+    [
+      "nikhil_rao",
+      "aarav_sharma"
+    ],
+    [
+      "diya_menon",
+      "aarav_sharma"
+    ],
+    [
+      "sneha_reddy",
+      "rahul_menon"
+    ],
+    [
+      "sneha_reddy",
+      "vikram_singh"
+    ],
+    [
+      "vikram_singh",
+      "rahul_menon"
+    ],
+    [
+      "priya_subramanian",
+      "aditi_verma"
+    ],
+    [
+      "ishaan_patel",
+      "sanjana_kapoor"
+    ],
+    [
+      "kavya_gowda",
+      "meghna_bose"
+    ],
+    [
+      "meghna_bose",
+      "kavya_gowda"
+    ],
+    [
+      "tanvi_joshi",
+      "ishaan_patel"
+    ],
+    [
+      "arjun_das",
+      "aarav_sharma"
+    ],
+    [
+      "rohan_kulkarni",
+      "nikhil_rao"
+    ]
+  ],
+  "squads": [
+    {
+      "id": "quantum-coders",
+      "name": "Quantum Coders",
+      "code": "QNTM42",
+      "creator": "aarav_sharma",
+      "members": [
+        "aarav_sharma",
+        "diya_menon",
+        "arjun_das",
+        "nikhil_rao"
+      ],
+      "weeklyGoal": 50,
+      "progress": 37
+    },
+    {
+      "id": "bio-buddies",
+      "name": "Bio Buddies",
+      "code": "BIOB27",
+      "creator": "kavya_gowda",
+      "members": [
+        "kavya_gowda",
+        "meghna_bose"
+      ],
+      "weeklyGoal": 40,
+      "progress": 18
+    },
+    {
+      "id": "ml-mavericks",
+      "name": "ML Mavericks",
+      "code": "MLMV88",
+      "creator": "sneha_reddy",
+      "members": [
+        "sneha_reddy",
+        "vikram_singh",
+        "tanvi_joshi"
+      ],
+      "weeklyGoal": 60,
+      "progress": 52
+    }
+  ],
+  "conversations": [
+    {
+      "a": "aarav_sharma",
+      "b": "ishaan_patel",
+      "context": "HackBhasha 2027: 24-hour Hackathon",
+      "unreadFor": "aarav_sharma",
+      "messages": [
+        [
+          "ishaan_patel",
+          30,
+          "Hey Aarav! Saw you applied to HackBhasha. Want to team up? I can handle backend + deployment."
+        ],
+        [
+          "aarav_sharma",
+          28,
+          "Yes!! I can do the frontend in React. Sneha said she might join for the ML part."
+        ],
+        [
+          "ishaan_patel",
+          2,
+          "Perfect, that covers 3 of the 4 skills. Let's ask Priya for data analysis 💡 Call tonight at 9?"
+        ]
+      ]
+    },
+    {
+      "a": "aarav_sharma",
+      "b": "sanjana_kapoor",
+      "context": "Office hours",
+      "messages": [
+        [
+          "aarav_sharma",
+          50,
+          "Hi didi, I booked your mock interview slot. Should I prepare anything?"
+        ],
+        [
+          "sanjana_kapoor",
+          46,
+          "Hi Aarav! Bring your resume and one DSA problem you found hard. We'll go through it together 🙂"
+        ],
+        [
+          "aarav_sharma",
+          45,
+          "Thank you so much! 🙏"
+        ]
+      ]
+    },
+    {
+      "a": "aarav_sharma",
+      "b": "nikhil_rao",
+      "context": "",
+      "messages": [
+        [
+          "nikhil_rao",
+          20,
+          "Bro did you finish the Limits Practice quiz?"
+        ],
+        [
+          "aarav_sharma",
+          19,
+          "Not yet, doing it tonight. The 0/0 ones are tricky 😅"
+        ],
+        [
+          "nikhil_rao",
+          18,
+          "Do the \"0/0 isn't the end\" Byte first, explains it really well 👍"
+        ]
+      ]
+    }
+  ]
+}

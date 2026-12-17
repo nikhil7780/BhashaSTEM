@@ -18,9 +18,12 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
+import { ProfileExtras } from '@/components/engagement/profile-extras';
+import { MessageButton } from '@/components/engagement/message-button';
+import Link from 'next/link';
 import {
   Loader2, Medal, Rocket, ShieldCheck, Target, Award, Star, Edit, Check, Settings,
-  UserPlus, UserCheck, Zap, Trophy, Crown, Camera, X
+  UserPlus, UserCheck, Zap, Trophy, Crown, Camera, X, BookOpen, Users
 } from 'lucide-react';
 import { useEffect, useState, useMemo, useRef } from 'react';
 import {
@@ -32,7 +35,9 @@ import {
   updateDocumentNonBlocking,
   addDocumentNonBlocking // Ensure this is available if needed
 } from '@/firebase';
-import { collection, query, orderBy, doc, DocumentReference, writeBatch, serverTimestamp, getDoc, getDocs } from 'firebase/firestore';
+import { collection, query, orderBy, where, doc, DocumentReference, writeBatch, serverTimestamp, getDoc, getDocs } from 'firebase/firestore';
+import { isStaff } from '@/lib/engagement/profile';
+import type { Course } from '@/lib/engagement/courses';
 import { format } from 'date-fns';
 import { Progress } from '@/components/ui/progress';
 import { Textarea } from '@/components/ui/textarea';
@@ -135,7 +140,7 @@ function FollowListDialog({
           <p className="text-sm text-muted-foreground">{title}</p>
         </div>
       </DialogTrigger>
-      <DialogContent>
+      <DialogContent aria-describedby={undefined}>
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
         </DialogHeader>
@@ -212,7 +217,7 @@ function QuizHistoryRow({ result }: { result: StudentQuizResult }) {
           <TableCell className="text-right text-muted-foreground text-xs">{format(new Date(result.submissionDateTime.seconds * 1000), 'MMM dd, yyyy')}</TableCell>
         </TableRow>
       </DialogTrigger>
-      <DialogContent>
+      <DialogContent aria-describedby={undefined}>
         <DialogHeader>
           <DialogTitle className="font-headline text-xl">Quiz Review: {quizName}</DialogTitle>
         </DialogHeader>
@@ -248,7 +253,12 @@ export default function ProfileClientView({ userId: profileUserIdProp }: { userI
   const [isEditingBio, setIsEditingBio] = useState(false);
   const [bioText, setBioText] = useState('');
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
+  const [storedViewerRole, setStoredViewerRole] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    setStoredViewerRole(localStorage.getItem('userType'));
+  }, []);
 
   const profileUserId = useMemo(() => profileUserIdProp || (currentUser ? currentUser.uid : null), [profileUserIdProp, currentUser]);
   const isOwnProfile = currentUser?.uid === profileUserId;
@@ -258,9 +268,20 @@ export default function ProfileClientView({ userId: profileUserIdProp }: { userI
     () => (firestore && profileUserId ? doc(firestore, 'users', profileUserId) as DocumentReference<UserProfile> : null),
     [firestore, profileUserId]
   );
+  const viewerProfileRef = useMemoFirebase(
+    () => (firestore && currentUser && !isOwnProfile ? doc(firestore, 'users', currentUser.uid) as DocumentReference<UserProfile> : null),
+    [firestore, currentUser, isOwnProfile]
+  );
 
   // Data Fetching
   const { data: userProfile, isLoading: isProfileLoading } = useDoc<UserProfile>(userProfileRef);
+  const { data: viewerProfile } = useDoc<UserProfile>(viewerProfileRef);
+
+  const teacherCoursesQuery = useMemoFirebase(() => {
+    if (!firestore || !profileUserId || !isStaff(userProfile?.userType)) return null;
+    return query(collection(firestore, 'courses'), where('teacherId', '==', profileUserId));
+  }, [firestore, profileUserId, userProfile?.userType]);
+  const { data: teacherCourses } = useCollection<Omit<Course, 'id'>>(teacherCoursesQuery);
 
   const followersRef = useMemoFirebase(() => (firestore && profileUserId) ? collection(firestore, 'users', profileUserId, 'followers') : null, [firestore, profileUserId]);
   const followingRef = useMemoFirebase(() => (firestore && profileUserId) ? collection(firestore, 'users', profileUserId, 'following') : null, [firestore, profileUserId]);
@@ -388,6 +409,11 @@ export default function ProfileClientView({ userId: profileUserIdProp }: { userI
 
   if (isProfileLoading || !userProfile) return <div className="flex h-full w-full items-center justify-center min-h-[500px]"><Loader2 className="h-8 w-8 animate-spin" /></div>;
 
+  const isProfileTeacher = isStaff(userProfile.userType);
+  const isViewerTeacher = isStaff(
+    isOwnProfile ? userProfile.userType : (viewerProfile?.userType ?? storedViewerRole)
+  );
+
   // Computed Stats
   const totalXp = userProfile.totalXp || 0;
   const { level, xpToNextLevel, progressPercentage, xpForNextLevel } = calculateLevel(totalXp);
@@ -410,6 +436,14 @@ export default function ProfileClientView({ userId: profileUserIdProp }: { userI
     {
       id: 'veteran', label: 'Veteran', desc: 'Reached Level 10.', Icon: Medal,
       unlocked: level >= 10
+    },
+    {
+      id: 'on_fire', label: 'On Fire', desc: 'Kept a 7-day learning streak.', Icon: Rocket,
+      unlocked: ((userProfile as any)?.longestStreak || 0) >= 7
+    },
+    {
+      id: 'consistent', label: 'Unstoppable', desc: 'Kept a 30-day learning streak.', Icon: Crown,
+      unlocked: ((userProfile as any)?.longestStreak || 0) >= 30
     }
   ];
 
@@ -461,6 +495,7 @@ export default function ProfileClientView({ userId: profileUserIdProp }: { userI
 
             {!isOwnProfile && (
               <div className="pt-2">
+                <div className="flex gap-2">
                 <Button
                   size="sm"
                   className={isFollowing ? "bg-secondary text-secondary-foreground hover:bg-secondary/80" : ""}
@@ -468,6 +503,8 @@ export default function ProfileClientView({ userId: profileUserIdProp }: { userI
                 >
                   {isFollowing ? <><UserCheck className="mr-2 h-4 w-4" /> Following</> : <><UserPlus className="mr-2 h-4 w-4" /> Follow</>}
                 </Button>
+                {!isViewerTeacher && <MessageButton userId={profileUserId!} variant="outline" />}
+                </div>
               </div>
             )}
           </div>
@@ -479,8 +516,8 @@ export default function ProfileClientView({ userId: profileUserIdProp }: { userI
             <FollowListDialog title="Following" triggerCount={following?.length || 0} userIds={following?.map(f => f.userId) || []} />
             <div className="w-[1px] bg-border my-2"></div>
             <div className="p-2 text-center min-w-[3rem]">
-              <p className="text-xl font-bold">{quizHistory?.length || 0}</p>
-              <p className="text-sm text-muted-foreground">Quizzes</p>
+              <p className="text-xl font-bold">{isProfileTeacher ? (teacherCourses?.length || 0) : (quizHistory?.length || 0)}</p>
+              <p className="text-sm text-muted-foreground">{isProfileTeacher ? 'Courses' : 'Quizzes'}</p>
             </div>
           </div>
         </CardContent>
@@ -490,37 +527,38 @@ export default function ProfileClientView({ userId: profileUserIdProp }: { userI
 
         {/* Left Col: Stats & Bio */}
         <div className="space-y-6">
-          {/* Level Card */}
-          <Card className="bg-gradient-to-br from-background to-secondary/10 border-primary/20 shadow-md">
-            <CardHeader className="pb-2">
-              <div className="flex justify-between items-center">
-                <CardTitle className="flex items-center gap-2"><Trophy className="text-amber-400 fill-current" /> Level {level}</CardTitle>
-                <Badge variant="outline" className={`${rank.color} border-current/30`}>{rank.name}</Badge>
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="space-y-1">
-                <div className="flex justify-between text-xs font-mono text-muted-foreground">
-                  <span>{totalXp} XP</span>
-                  <span>{xpForNextLevel} XP</span>
+          {!isProfileTeacher && (
+            <Card className="bg-gradient-to-br from-background to-secondary/10 border-primary/20 shadow-md">
+              <CardHeader className="pb-2">
+                <div className="flex justify-between items-center">
+                  <CardTitle className="flex items-center gap-2"><Trophy className="text-amber-400 fill-current" /> Level {level}</CardTitle>
+                  <Badge variant="outline" className={`${rank.color} border-current/30`}>{rank.name}</Badge>
                 </div>
-                <Progress value={progressPercentage} className="h-3" />
-                <p className="text-xs text-center text-muted-foreground pt-1">{xpToNextLevel} XP to next rank</p>
-              </div>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="space-y-1">
+                  <div className="flex justify-between text-xs font-mono text-muted-foreground">
+                    <span>{totalXp} XP</span>
+                    <span>{xpForNextLevel} XP</span>
+                  </div>
+                  <Progress value={progressPercentage} className="h-3" />
+                  <p className="text-xs text-center text-muted-foreground pt-1">{xpToNextLevel} XP to next rank</p>
+                </div>
 
-              <div className="pt-4 border-t">
-                <h4 className="text-sm font-semibold mb-2 flex items-center gap-2"><Crown className="h-4 w-4 text-purple-500" /> Rank Journey</h4>
-                <div className="space-y-2 max-h-[150px] overflow-y-auto pr-2 custom-scrollbar">
-                  {RANKS.map((r) => (
-                    <div key={r.name} className={`flex items-center justify-between text-xs p-2 rounded ${level >= r.minLevel ? 'bg-primary/10 text-foreground' : 'text-muted-foreground opacity-50'}`}>
-                      <span className="font-medium">{r.name}</span>
-                      <span>Lv {r.minLevel}</span>
-                    </div>
-                  ))}
+                <div className="pt-4 border-t">
+                  <h4 className="text-sm font-semibold mb-2 flex items-center gap-2"><Crown className="h-4 w-4 text-purple-500" /> Rank Journey</h4>
+                  <div className="space-y-2 max-h-[150px] overflow-y-auto pr-2 custom-scrollbar">
+                    {RANKS.map((r) => (
+                      <div key={r.name} className={`flex items-center justify-between text-xs p-2 rounded ${level >= r.minLevel ? 'bg-primary/10 text-foreground' : 'text-muted-foreground opacity-50'}`}>
+                        <span className="font-medium">{r.name}</span>
+                        <span>Lv {r.minLevel}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            </CardContent>
-          </Card>
+              </CardContent>
+            </Card>
+          )}
 
           {/* Bio Card */}
           <Card>
@@ -542,51 +580,88 @@ export default function ProfileClientView({ userId: profileUserIdProp }: { userI
               ) : (
                 <p className="text-sm leading-relaxed text-muted-foreground whitespace-pre-wrap">{userProfile.bio || "No bio added yet."}</p>
               )}
+              <ProfileExtras profile={userProfile as any} isOwn={isOwnProfile} />
             </CardContent>
           </Card>
         </div>
 
-        {/* Right Col: Achievements & History */}
+        {/* Right Col: Teacher Courses or Student Achievements & History */}
         <div className="md:col-span-2 space-y-6">
+          {isProfileTeacher ? (
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2"><BookOpen className="h-5 w-5 text-primary" /> Courses Designed & Taught</CardTitle>
+                <CardDescription>Active courses and enrolled student counts.</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                {teacherCourses && teacherCourses.length > 0 ? (
+                  teacherCourses.map(c => (
+                    <div key={c.id} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border p-4">
+                      <div className="space-y-1">
+                        <div className="flex items-center gap-2">
+                          <Badge variant="secondary" className="font-mono">{c.code}</Badge>
+                          <Badge variant="outline">{c.subject}</Badge>
+                        </div>
+                        <p className="font-semibold">{c.title}</p>
+                        {c.description && <p className="text-xs text-muted-foreground line-clamp-2">{c.description}</p>}
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <span className="flex items-center gap-1 text-sm text-muted-foreground">
+                          <Users className="h-4 w-4" /> {c.studentIds?.length || 0} students
+                        </span>
+                        <Button asChild size="sm" variant="outline">
+                          <Link href={`/courses/${c.id}`}>Open</Link>
+                        </Button>
+                      </div>
+                    </div>
+                  ))
+                ) : (
+                  <p className="text-sm text-muted-foreground py-6 text-center">No courses created yet.</p>
+                )}
+              </CardContent>
+            </Card>
+          ) : (
+            <>
+              {/* Achievements */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2"><Award className="text-primary" /> Achievements</CardTitle>
+                </CardHeader>
+                <CardContent className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                  {achievements.map(ach => (
+                    <AchievementBadge key={ach.id} {...ach} />
+                  ))}
+                </CardContent>
+              </Card>
 
-          {/* Achievements */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2"><Award className="text-primary" /> Achievements</CardTitle>
-            </CardHeader>
-            <CardContent className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              {achievements.map(ach => (
-                <AchievementBadge key={ach.id} {...ach} />
-              ))}
-            </CardContent>
-          </Card>
-
-          {/* Quiz History */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2"><Zap className="text-yellow-500 fill-current" /> Recent Activity</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Quiz</TableHead>
-                    <TableHead>XP</TableHead>
-                    <TableHead>Score</TableHead>
-                    <TableHead className="text-center">Time</TableHead>
-                    <TableHead className="text-right">Date</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {quizHistory && quizHistory.length > 0 ? (
-                    quizHistory.map(result => (<QuizHistoryRow key={result.id} result={result} />))
-                  ) : (
-                    <TableRow><TableCell colSpan={5} className="text-center py-8 text-muted-foreground">No quizzes taken yet. Go to Library to start!</TableCell></TableRow>
-                  )}
-                </TableBody>
-              </Table>
-            </CardContent>
-          </Card>
+              {/* Quiz History */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2"><Zap className="text-yellow-500 fill-current" /> Recent Activity</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead>Quiz</TableHead>
+                        <TableHead>XP</TableHead>
+                        <TableHead>Score</TableHead>
+                        <TableHead className="text-center">Time</TableHead>
+                        <TableHead className="text-right">Date</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {quizHistory && quizHistory.length > 0 ? (
+                        quizHistory.map(result => (<QuizHistoryRow key={result.id} result={result} />))
+                      ) : (
+                        <TableRow><TableCell colSpan={5} className="text-center py-8 text-muted-foreground">No quizzes taken yet. Open My Courses to start!</TableCell></TableRow>
+                      )}
+                    </TableBody>
+                  </Table>
+                </CardContent>
+              </Card>
+            </>
+          )}
         </div>
       </div>
 

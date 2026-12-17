@@ -1,0 +1,167 @@
+[
+  {
+    "id": "phy101-newton",
+    "course": "PHY101",
+    "subject": "Physics",
+    "title": "Newton's Three Laws of Motion",
+    "description": "Inertia, F = ma and action-reaction pairs, with everyday examples from buses, cricket and rockets.",
+    "slides": [
+      { "heading": "Newton's Three Laws of Motion", "bullets": ["Why things move, stop and turn", "Three rules that explain almost every motion you see"], "narration": "Welcome. Today we learn Newton's three laws of motion. These three simple rules explain why things move, why they stop, and why they turn." },
+      { "heading": "First Law: Inertia", "bullets": ["An object stays at rest or keeps moving in a straight line", "unless an unbalanced force acts on it"], "narration": "The first law is the law of inertia. An object at rest stays at rest, and a moving object keeps moving in a straight line at constant speed, unless an unbalanced force acts on it." },
+      { "heading": "Inertia in daily life", "bullets": ["Bus brakes suddenly: you lurch forward", "Your body wants to keep moving"], "narration": "When a bus brakes suddenly, you lurch forward. The bus stops, but your body wants to keep moving. That is inertia in action." },
+      { "heading": "Second Law: F = m × a", "bullets": ["Acceleration grows with force", "Acceleration shrinks with mass", "Force is measured in newtons (N)"], "narration": "The second law says force equals mass times acceleration. A bigger force gives more acceleration, and a heavier object accelerates less for the same force. Force is measured in newtons." },
+      { "heading": "Third Law: Action and Reaction", "bullets": ["Every action has an equal and opposite reaction", "Forces always come in pairs, on different objects"], "narration": "The third law says that for every action there is an equal and opposite reaction. A rocket pushes hot gas downward, and the gas pushes the rocket upward." },
+      { "heading": "Summary", "bullets": ["1. Inertia: no net force, no change in motion", "2. F = m × a", "3. Forces come in equal and opposite pairs"], "narration": "To summarise: the first law is inertia, the second law is F equals m a, and the third law says forces always come in equal and opposite pairs." }
+    ]
+  },
+  {
+    "id": "phy101-energy",
+    "course": "PHY101",
+    "subject": "Physics",
+    "title": "Work, Energy and Power",
+    "description": "What physicists mean by work, kinetic and potential energy, conservation of energy, and power in watts.",
+    "slides": [
+      { "heading": "Work, Energy and Power", "bullets": ["Three words we use daily", "Each has a precise meaning in physics"], "narration": "In this lesson we look at work, energy and power. We use these words every day, but in physics each has a precise meaning." },
+      { "heading": "Work: W = F × d", "bullets": ["Work is done when a force moves an object", "Measured in joules (J)", "Pushing a wall that does not move: zero work"], "narration": "Work is done when a force moves an object through a distance. Work equals force times distance, measured in joules. If you push a wall and it does not move, you do no work at all." },
+      { "heading": "Kinetic Energy", "bullets": ["Energy of motion", "KE = ½ m v²", "Double the speed, four times the energy"], "narration": "Kinetic energy is the energy of motion. It equals half m v squared. Because speed is squared, doubling the speed gives four times the kinetic energy." },
+      { "heading": "Potential Energy", "bullets": ["Stored energy due to position", "PE = m g h", "A ball held high can fall and speed up"], "narration": "Potential energy is stored energy due to position. Near the Earth it equals m g h. A ball held high has potential energy that turns into motion when it falls." },
+      { "heading": "Conservation of Energy", "bullets": ["Energy is never created or destroyed", "It only changes form", "PE at the top becomes KE at the bottom"], "narration": "Energy is never created or destroyed. It only changes form. On a swing, potential energy at the top becomes kinetic energy at the bottom, and back again." },
+      { "heading": "Power: P = W ÷ t", "bullets": ["How fast work is done", "Measured in watts (W)", "1 watt = 1 joule per second"], "narration": "Power tells us how fast work is done. Power equals work divided by time, measured in watts. One watt is one joule per second." }
+    ]
+  },
+  {
+    "id": "phy201-ohm",
+    "course": "PHY201",
+    "subject": "Physics",
+    "title": "Ohm's Law and Electric Circuits",
+    "description": "Voltage, current and resistance, V = IR, and how series and parallel circuits behave.",
+    "slides": [
+      { "heading": "Ohm's Law and Electric Circuits", "bullets": ["Voltage, current and resistance", "How they connect in a circuit"], "narration": "Let us understand Ohm's law and simple electric circuits. We will connect three ideas: voltage, current and resistance." },
+      { "heading": "Current, Voltage, Resistance", "bullets": ["Current (I): flow of charge, in amperes", "Voltage (V): the push, in volts", "Resistance (R): opposition to flow, in ohms"], "narration": "Current is the flow of electric charge, measured in amperes. Voltage is the push that drives the current, measured in volts. Resistance opposes the flow, measured in ohms." },
+      { "heading": "Ohm's Law: V = I × R", "bullets": ["Voltage = current × resistance", "More voltage: more current", "More resistance: less current"], "narration": "Ohm's law says voltage equals current times resistance. For a fixed resistance, more voltage means more current. For a fixed voltage, more resistance means less current." },
+      { "heading": "Worked Example", "bullets": ["Battery: 12 V", "Resistor: 4 Ω", "Current = 12 ÷ 4 = 3 A"], "narration": "Suppose a twelve volt battery is connected to a four ohm resistor. The current is twelve divided by four, which is three amperes." },
+      { "heading": "Series vs Parallel", "bullets": ["Series: resistances add, same current everywhere", "Parallel: same voltage across each branch", "Home wiring is parallel"], "narration": "In a series circuit, resistances add up and the same current flows everywhere. In a parallel circuit, each branch gets the same voltage. That is why our homes are wired in parallel." },
+      { "heading": "Summary", "bullets": ["V = I × R", "Series: R_total = R1 + R2", "Parallel: every branch gets full voltage"], "narration": "Remember: V equals I R. In series, resistances add. In parallel, every branch gets the full voltage." }
+    ]
+  },
+  {
+    "id": "phy201-induction",
+    "course": "PHY201",
+    "subject": "Physics",
+    "title": "Electromagnetic Induction",
+    "description": "Faraday's law, Lenz's law and how generators and transformers turn motion and magnetism into electricity.",
+    "slides": [
+      { "heading": "Electromagnetic Induction", "bullets": ["How moving magnets make electricity", "The idea behind every power station"], "narration": "Electromagnetic induction is how moving magnets make electricity. It is the idea behind almost every power station in the world." },
+      { "heading": "Faraday's Discovery", "bullets": ["A changing magnetic field through a coil", "induces a voltage (EMF) in the coil", "No change, no voltage"], "narration": "Michael Faraday discovered that a changing magnetic field through a coil induces a voltage in the coil. If the magnetic field does not change, no voltage is produced." },
+      { "heading": "Faraday's Law", "bullets": ["Induced EMF ∝ rate of change of flux", "Faster change: bigger voltage", "More turns in the coil: bigger voltage"], "narration": "Faraday's law says the induced voltage depends on how fast the magnetic flux changes. Moving the magnet faster, or using more turns of wire, gives a bigger voltage." },
+      { "heading": "Lenz's Law", "bullets": ["The induced current opposes the change", "that produced it", "Nature resists change"], "narration": "Lenz's law tells us the direction. The induced current always flows so that it opposes the change that produced it. In a way, nature resists change." },
+      { "heading": "Generators", "bullets": ["A coil spins inside a magnetic field", "Mechanical energy becomes electrical energy", "Wind, water or steam turns the coil"], "narration": "In a generator, a coil spins inside a magnetic field, turning mechanical energy into electrical energy. Wind, falling water or steam can turn the coil." },
+      { "heading": "Transformers", "bullets": ["Step voltage up or down", "Work only with alternating current (AC)", "Used to send power over long distances"], "narration": "Transformers also use induction to step voltage up or down. They only work with alternating current, and they let us send power efficiently over long distances." }
+    ]
+  },
+  {
+    "id": "mat101-derivative",
+    "course": "MAT101",
+    "subject": "Math",
+    "title": "What Is a Derivative?",
+    "description": "Rate of change, slope of a tangent, the power rule and real uses of derivatives.",
+    "slides": [
+      { "heading": "What Is a Derivative?", "bullets": ["The maths of change", "How fast is something changing right now?"], "narration": "What is a derivative? It is the mathematics of change. A derivative tells us how fast something is changing at one exact moment." },
+      { "heading": "Average vs Instant Speed", "bullets": ["Average speed = distance ÷ time", "Speedometer shows instant speed", "Derivative = instant rate of change"], "narration": "Average speed is total distance divided by total time. But your speedometer shows your speed right now. That instant rate of change is exactly what a derivative measures." },
+      { "heading": "Slope of the Tangent", "bullets": ["On a graph, the derivative is", "the slope of the tangent line", "at that point"], "narration": "On a graph, the derivative at a point is the slope of the tangent line at that point. A steep tangent means fast change. A flat tangent means no change." },
+      { "heading": "The Power Rule", "bullets": ["d/dx (xⁿ) = n·xⁿ⁻¹", "d/dx (x²) = 2x", "d/dx (x³) = 3x²"], "narration": "The power rule makes derivatives easy. The derivative of x to the power n is n times x to the power n minus one. So the derivative of x squared is two x." },
+      { "heading": "Example", "bullets": ["Position s(t) = t² metres", "Velocity v(t) = 2t", "At t = 3 s, v = 6 m/s"], "narration": "If a car's position is t squared metres, its velocity is the derivative, two t. At three seconds, the velocity is six metres per second." },
+      { "heading": "Why It Matters", "bullets": ["Physics: velocity and acceleration", "Economics: marginal cost", "Machine learning: gradient descent"], "narration": "Derivatives are everywhere: velocity and acceleration in physics, marginal cost in economics, and gradient descent, which trains machine learning models." }
+    ]
+  },
+  {
+    "id": "mat101-limits",
+    "course": "MAT101",
+    "subject": "Math",
+    "title": "Limits Made Simple",
+    "description": "Approaching a value, one-sided limits, and why limits are the foundation of calculus.",
+    "slides": [
+      { "heading": "Limits Made Simple", "bullets": ["The foundation of calculus", "What value does a function approach?"], "narration": "Limits are the foundation of calculus. A limit asks: what value does a function get closer and closer to?" },
+      { "heading": "Getting Closer", "bullets": ["lim (x→2) of (x + 3) = 5", "As x approaches 2, x + 3 approaches 5"], "narration": "Take x plus three. As x gets closer and closer to two, x plus three gets closer and closer to five. So the limit as x approaches two is five." },
+      { "heading": "When Plugging In Fails", "bullets": ["f(x) = (x² − 1) ÷ (x − 1)", "At x = 1 we get 0 ÷ 0", "But the limit is still 2"], "narration": "Sometimes plugging in fails. For x squared minus one over x minus one, putting in x equals one gives zero over zero. But simplifying shows the function approaches two." },
+      { "heading": "One-Sided Limits", "bullets": ["From the left: x → a⁻", "From the right: x → a⁺", "The limit exists only if both agree"], "narration": "We can approach a point from the left or from the right. The limit exists only when both one-sided limits agree on the same value." },
+      { "heading": "Limits and Derivatives", "bullets": ["Derivative = limit of slopes", "as the gap h → 0"], "narration": "The derivative itself is a limit. It is the limit of the slope between two points as the gap between them shrinks to zero." },
+      { "heading": "Summary", "bullets": ["A limit is the value a function approaches", "Both sides must agree", "Limits make derivatives possible"], "narration": "In summary, a limit is the value a function approaches, both sides must agree, and limits are what make derivatives possible." }
+    ]
+  },
+  {
+    "id": "mat205-vectors",
+    "course": "MAT205",
+    "subject": "Math",
+    "title": "Vectors and Matrices",
+    "description": "Vectors, matrix-vector multiplication, transformations and why linear algebra powers graphics and AI.",
+    "slides": [
+      { "heading": "Vectors and Matrices", "bullets": ["The language of linear algebra", "Used in graphics, physics and AI"], "narration": "Vectors and matrices are the language of linear algebra. They power computer graphics, physics simulations and artificial intelligence." },
+      { "heading": "Vectors", "bullets": ["A quantity with size and direction", "v = (3, 4)", "Length = √(3² + 4²) = 5"], "narration": "A vector has both size and direction. The vector three comma four points right and up, and its length is the square root of nine plus sixteen, which is five." },
+      { "heading": "Adding Vectors", "bullets": ["Add matching components", "(1, 2) + (3, 1) = (4, 3)", "Tip-to-tail on a graph"], "narration": "To add vectors, add their matching components. One comma two plus three comma one gives four comma three. On a graph, we place them tip to tail." },
+      { "heading": "Matrices", "bullets": ["A grid of numbers", "A 2×2 matrix transforms 2D vectors", "Rotate, stretch or shear"], "narration": "A matrix is a grid of numbers. A two by two matrix can transform any two dimensional vector, rotating, stretching or shearing it." },
+      { "heading": "Matrix × Vector", "bullets": ["[[2, 0], [0, 3]] × (1, 1) = (2, 3)", "Stretches x by 2 and y by 3"], "narration": "Multiplying the matrix two zero, zero three by the vector one comma one gives two comma three. This matrix stretches x by two and y by three." },
+      { "heading": "Why It Matters", "bullets": ["Games rotate 3D models with matrices", "Neural networks multiply huge matrices", "Google's PageRank uses eigenvectors"], "narration": "Video games rotate three dimensional models with matrices, neural networks multiply huge matrices, and search engines have used eigenvectors to rank web pages." }
+    ]
+  },
+  {
+    "id": "che101-atom",
+    "course": "CHE101",
+    "subject": "Chemistry",
+    "title": "Atomic Structure",
+    "description": "Protons, neutrons and electrons, atomic number, isotopes and electron shells.",
+    "slides": [
+      { "heading": "Atomic Structure", "bullets": ["What is everything made of?", "A look inside the atom"], "narration": "Everything around you is made of atoms. In this lesson we look inside the atom to see what it is made of." },
+      { "heading": "Three Particles", "bullets": ["Protons: positive, in the nucleus", "Neutrons: no charge, in the nucleus", "Electrons: negative, around the nucleus"], "narration": "Atoms contain three particles. Protons are positive and neutrons have no charge, and both sit in the tiny nucleus. Negative electrons move around the nucleus." },
+      { "heading": "Atomic Number", "bullets": ["Atomic number = number of protons", "It decides which element it is", "Carbon always has 6 protons"], "narration": "The atomic number is the number of protons, and it decides which element an atom is. Every carbon atom has exactly six protons." },
+      { "heading": "Isotopes", "bullets": ["Same protons, different neutrons", "Carbon-12 and Carbon-14", "Carbon-14 helps date ancient objects"], "narration": "Isotopes are atoms of the same element with different numbers of neutrons. Carbon twelve and carbon fourteen are isotopes, and carbon fourteen helps scientists date ancient objects." },
+      { "heading": "Electron Shells", "bullets": ["Electrons fill shells: 2, 8, 8 ...", "Outer electrons decide chemical behaviour", "Sodium: 2, 8, 1"], "narration": "Electrons fill shells around the nucleus, two in the first, then eight, then eight. The outermost electrons decide how an atom reacts. Sodium has one outer electron, which it gives away easily." },
+      { "heading": "Summary", "bullets": ["Protons + neutrons in the nucleus", "Atomic number defines the element", "Outer electrons drive chemistry"], "narration": "To summarise: protons and neutrons form the nucleus, the atomic number defines the element, and outer electrons drive chemistry." }
+    ]
+  },
+  {
+    "id": "che101-bonding",
+    "course": "CHE101",
+    "subject": "Chemistry",
+    "title": "Chemical Bonding",
+    "description": "Why atoms bond, ionic vs covalent bonds, and how bonding explains the properties of salt and water.",
+    "slides": [
+      { "heading": "Chemical Bonding", "bullets": ["Why do atoms join together?", "Ionic and covalent bonds"], "narration": "Why do atoms join together? In this lesson we study chemical bonds, especially ionic and covalent bonds." },
+      { "heading": "The Octet Rule", "bullets": ["Atoms are most stable with 8 outer electrons", "They gain, lose or share electrons to get there"], "narration": "Atoms are most stable with eight electrons in their outer shell. This is the octet rule. Atoms gain, lose or share electrons to reach it." },
+      { "heading": "Ionic Bonds", "bullets": ["One atom gives electrons, another takes them", "Na⁺ and Cl⁻ attract: table salt", "High melting point, conducts when dissolved"], "narration": "In an ionic bond, one atom gives electrons and another takes them. Sodium gives one electron to chlorine, and the opposite charges attract to form table salt." },
+      { "heading": "Covalent Bonds", "bullets": ["Atoms share electron pairs", "H₂O: oxygen shares with two hydrogens", "Common in organic molecules"], "narration": "In a covalent bond, atoms share pairs of electrons. In water, oxygen shares electrons with two hydrogen atoms. Most molecules in living things are covalent." },
+      { "heading": "Polar Molecules", "bullets": ["Unequal sharing creates partial charges", "Water is polar", "That is why water dissolves salt"], "narration": "When sharing is unequal, the molecule becomes polar, with slightly positive and negative ends. Water is polar, which is why it dissolves salt so well." },
+      { "heading": "Summary", "bullets": ["Octet rule drives bonding", "Ionic: transfer electrons", "Covalent: share electrons"], "narration": "Remember: the octet rule drives bonding. Ionic bonds transfer electrons, and covalent bonds share them." }
+    ]
+  },
+  {
+    "id": "bio110-cell",
+    "course": "BIO110",
+    "subject": "Biology",
+    "title": "The Cell: Building Block of Life",
+    "description": "Cell theory, prokaryotes vs eukaryotes, and the jobs of the nucleus, mitochondria and membrane.",
+    "slides": [
+      { "heading": "The Cell", "bullets": ["The building block of life", "Every living thing is made of cells"], "narration": "The cell is the building block of life. Every living thing, from bacteria to blue whales, is made of cells." },
+      { "heading": "Cell Theory", "bullets": ["All living things are made of cells", "The cell is the basic unit of life", "New cells come from existing cells"], "narration": "Cell theory has three parts. All living things are made of cells, the cell is the basic unit of life, and new cells come only from existing cells." },
+      { "heading": "Prokaryotes vs Eukaryotes", "bullets": ["Prokaryotes: no nucleus (bacteria)", "Eukaryotes: nucleus and organelles", "Plants, animals and fungi are eukaryotes"], "narration": "Prokaryotic cells, like bacteria, have no nucleus. Eukaryotic cells have a nucleus and many organelles. Plants, animals and fungi are all eukaryotes." },
+      { "heading": "The Nucleus", "bullets": ["Holds the cell's DNA", "The control centre", "Directs protein making"], "narration": "The nucleus holds the cell's DNA. It is the control centre, directing which proteins the cell makes." },
+      { "heading": "Mitochondria and Membrane", "bullets": ["Mitochondria: release energy (ATP)", "Cell membrane: controls what enters and leaves"], "narration": "Mitochondria release energy from food as ATP, so they are called the powerhouse of the cell. The cell membrane controls what enters and leaves." },
+      { "heading": "Summary", "bullets": ["Cells are the unit of life", "Eukaryotes have a nucleus", "Organelles divide the work"], "narration": "In summary, cells are the basic unit of life, eukaryotic cells have a nucleus, and organelles divide up the work like departments in a company." }
+    ]
+  },
+  {
+    "id": "bio110-dna",
+    "course": "BIO110",
+    "subject": "Biology",
+    "title": "DNA and Genes",
+    "description": "The double helix, base pairing, genes and how DNA instructions become proteins.",
+    "slides": [
+      { "heading": "DNA and Genes", "bullets": ["The instruction manual of life", "How traits pass from parents to children"], "narration": "DNA is the instruction manual of life. It explains how traits pass from parents to children." },
+      { "heading": "The Double Helix", "bullets": ["Two strands twisted together", "Backbone of sugar and phosphate", "Rungs of paired bases"], "narration": "DNA is a double helix, two strands twisted together like a spiral ladder. The sides are sugar and phosphate, and the rungs are pairs of bases." },
+      { "heading": "Base Pairing", "bullets": ["A pairs with T", "G pairs with C", "One strand predicts the other"], "narration": "There are four bases. Adenine pairs with thymine, and guanine pairs with cytosine. So if you know one strand, you can predict the other." },
+      { "heading": "Genes", "bullets": ["A gene is a stretch of DNA", "that codes for one protein", "Humans have about 20,000 genes"], "narration": "A gene is a stretch of DNA that carries the code for one protein. Humans have about twenty thousand genes." },
+      { "heading": "From DNA to Protein", "bullets": ["Transcription: DNA → mRNA", "Translation: mRNA → protein", "Three bases = one codon = one amino acid"], "narration": "First, the gene is copied into messenger RNA. This is transcription. Then ribosomes read the RNA three bases at a time to build a protein. This is translation." },
+      { "heading": "Summary", "bullets": ["DNA: double helix, A–T and G–C", "Genes code for proteins", "DNA → RNA → protein"], "narration": "To summarise: DNA is a double helix with A T and G C pairs, genes code for proteins, and information flows from DNA to RNA to protein." }
+    ]
+  }
+]

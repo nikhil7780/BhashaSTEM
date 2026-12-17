@@ -26,6 +26,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Loader2, SearchIcon, User, UserPlus } from 'lucide-react';
 import Link from 'next/link';
+import { PeopleMatches } from '@/components/engagement/people-matches';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 
@@ -91,10 +92,10 @@ export default function SearchPage() {
       {/* Search Header */}
       <div className="mb-8 space-y-4">
         <h1 className="text-4xl font-extrabold font-headline bg-clip-text text-transparent bg-gradient-to-r from-primary to-cyan-500">
-          Discover People
+          Find your people
         </h1>
         <p className="text-muted-foreground text-lg">
-          Connect with students and teachers in the community.
+          Classmates who share your interests, teammates with the skills you need, or search anyone by name.
         </p>
 
         <div className="relative max-w-2xl">
@@ -169,15 +170,7 @@ export default function SearchPage() {
           </div>
         )}
 
-        {!debouncedSearchTerm && (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 py-12 opacity-50">
-            {[1, 2, 3].map((i) => (
-              <div key={i} className="h-64 rounded-2xl border-2 border-dashed border-muted bg-muted/10 animate-pulse flex items-center justify-center">
-                <User className="h-12 w-12 text-muted-foreground/20" />
-              </div>
-            ))}
-          </div>
-        )}
+        {!debouncedSearchTerm && <PeopleMatches />}
       </div>
     </div>
   );

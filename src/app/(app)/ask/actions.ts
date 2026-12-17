@@ -2,6 +2,7 @@
 
 import { z } from "zod";
 import { answerVernacularQuestion } from "@/ai/flows/answer-vernacular-questions";
+import { withRetry } from "@/lib/api/ai-route";
 
 const AskQuestionSchema = z.object({
   question: z.string().min(5, "Question must be at least 5 characters long."),
@@ -38,10 +39,7 @@ export async function askQuestionAction(
   const { question, language } = validatedFields.data;
 
   try {
-    const result = await answerVernacularQuestion({
-      question,
-      language,
-    });
+    const result = await withRetry(() => answerVernacularQuestion({ question, language }));
     return {
       ...prevState,
       status: "success",
@@ -53,7 +51,7 @@ export async function askQuestionAction(
     return {
       ...prevState,
       status: "error",
-      message: "An error occurred while getting the answer. Please try again.",
+      message: "The AI tutor is busy right now. Please try again in a few seconds.",
     };
   }
 }

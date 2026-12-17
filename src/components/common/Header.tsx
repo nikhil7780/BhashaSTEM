@@ -14,6 +14,9 @@ import { Button } from "@/components/ui/button";
 import { Leaf, LogOut, Settings, User } from "lucide-react";
 import { useAuth } from "@/firebase";
 import { signOut } from "firebase/auth";
+import { FocusTimer } from "@/components/engagement/focus-timer";
+import { useProfile } from "@/hooks/use-profile";
+import { isStaff } from "@/lib/engagement/profile";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -21,6 +24,7 @@ import { useEffect, useState } from "react";
 export function Header() {
   const auth = useAuth();
   const router = useRouter();
+  const { profile } = useProfile();
   const [userName, setUserName] = useState('');
   const [userType, setUserType] = useState('');
 
@@ -29,6 +33,10 @@ export function Header() {
       setUserName(localStorage.getItem('userName') || 'User');
       setUserType(localStorage.getItem('userType') || '');
   }, [])
+
+  const displayName = profile?.name || userName || 'User';
+  const role = profile?.userType || userType;
+  const staff = isStaff(role);
 
   const handleLogout = async () => {
     if (!auth) return;
@@ -49,15 +57,16 @@ export function Header() {
         </h1>
       </div>
       <div className="ml-auto flex items-center gap-4">
+        {!staff && <FocusTimer />}
          <span className="text-sm text-muted-foreground hidden sm:inline">
-          {userName} ({userType})
+          {displayName} ({role})
         </span>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="icon" className="rounded-full">
               <Avatar>
-                <AvatarImage src={`https://picsum.photos/seed/${userName}/40/40`} />
-                <AvatarFallback>{userName.charAt(0).toUpperCase()}</AvatarFallback>
+                <AvatarImage src={`https://picsum.photos/seed/${displayName}/40/40`} />
+                <AvatarFallback>{displayName.charAt(0).toUpperCase()}</AvatarFallback>
               </Avatar>
             </Button>
           </DropdownMenuTrigger>
@@ -70,9 +79,11 @@ export function Header() {
                 <span>Profile</span>
               </Link>
             </DropdownMenuItem>
-            <DropdownMenuItem>
-              <Settings className="mr-2 h-4 w-4" />
-              <span>Settings</span>
+            <DropdownMenuItem asChild>
+              <Link href="/onboarding">
+                <Settings className="mr-2 h-4 w-4" />
+                <span>{staff ? 'Teaching profile' : 'Learning profile'}</span>
+              </Link>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={handleLogout}>

@@ -12,7 +12,7 @@ import {
 } from 'recharts';
 import {
   ArrowRight,
-  ClipboardCheck,
+  BookOpen,
   Library,
   MessageCircle,
   Loader2,
@@ -38,20 +38,24 @@ import {
 import { Button } from '@/components/ui/button';
 import { useUser, useCollection, useFirestore, useMemoFirebase, useDoc } from '@/firebase';
 import { collection, query, orderBy, doc } from 'firebase/firestore';
+import { useEffect, useState } from 'react';
 import { Progress } from '@/components/ui/progress';
+import { DashboardStrip } from '@/components/engagement/dashboard-strip';
+import { TeacherDashboard } from '@/components/engagement/teacher-dashboard';
+import { isStaff } from '@/lib/engagement/profile';
 
 const quickActions = [
   {
-    title: 'Browse Library',
-    description: 'Explore videos, articles, and simulations.',
-    href: '/library',
-    icon: Library,
+    title: 'My Courses',
+    description: 'Open your courses, video lessons, and assessments.',
+    href: '/courses',
+    icon: BookOpen,
   },
   {
-    title: 'Take a Quiz',
-    description: 'Test your knowledge and identify learning gaps.',
-    href: '/quizzes',
-    icon: ClipboardCheck,
+    title: 'Practice Bytes',
+    description: 'One-minute lessons and spaced reviews.',
+    href: '/bytes',
+    icon: Zap,
   },
   {
     title: 'Ask our AI',
@@ -151,16 +155,50 @@ function processProgressData(quizHistory: StudentQuizResult[] | null) {
 export default function DashboardPage() {
   const { user } = useUser();
   const firestore = useFirestore();
+  const [storedRole, setStoredRole] = useState<string | null>(null);
+  const [roleChecked, setRoleChecked] = useState(false);
+
+  useEffect(() => {
+    setStoredRole(localStorage.getItem('userType'));
+    setRoleChecked(true);
+  }, []);
+
+  const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
+  const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
+
+  const effectiveRole = (userProfile as { userType?: string } | null)?.userType ?? storedRole;
+
+  if (!roleChecked || (isProfileLoading && !effectiveRole)) {
+    return (
+      <div className="flex h-64 items-center justify-center">
+        <Loader2 className="h-6 w-6 animate-spin" />
+      </div>
+    );
+  }
+
+  if (isStaff(effectiveRole)) {
+    return <TeacherDashboard />;
+  }
+
+  return <StudentDashboard userProfile={userProfile as UserProfile | null} isProfileLoading={isProfileLoading} />;
+}
+
+function StudentDashboard({
+  userProfile,
+  isProfileLoading,
+}: {
+  userProfile: UserProfile | null;
+  isProfileLoading: boolean;
+}) {
+  const { user } = useUser();
+  const firestore = useFirestore();
 
   const resultsQuery = useMemoFirebase(() => {
     if (!firestore || !user) return null;
     return query(collection(firestore, 'users', user.uid, 'studentQuizResults'), orderBy('submissionDateTime', 'desc'));
   }, [firestore, user]);
 
-  const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
-
   const { data: quizHistory, isLoading: isHistoryLoading } = useCollection<StudentQuizResult>(resultsQuery);
-  const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
 
   const progressData = processProgressData(quizHistory);
   const isLoading = isHistoryLoading || isProfileLoading;
@@ -176,6 +214,8 @@ export default function DashboardPage() {
           Welcome back, {userProfile?.name || 'Student'}!
         </h2>
       </div>
+
+      <DashboardStrip />
 
       <Card className="overflow-hidden">
         <CardHeader className="p-0"><div className="bg-gradient-to-r from-primary to-accent h-2" /></CardHeader>

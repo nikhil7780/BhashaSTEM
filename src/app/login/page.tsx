@@ -26,8 +26,8 @@ import {
 import { Loader2, Eye, EyeOff } from 'lucide-react';
 import { doc, getDocs, collection, query, where, getDoc } from 'firebase/firestore';
 
-const TEACHER_KEY = 'teacher-secret-key';
-const STUDENT_KEY = 'student-access-key';
+import { resolveAccessKey } from '@/app/actions/access';
+
 const EMAIL_DOMAIN = '@bhashastem.app';
 
 export default function LoginPage() {
@@ -129,17 +129,14 @@ export default function LoginPage() {
       return;
     }
 
-    // 2. Validate Access Key
-    let userType: 'teacher' | 'student';
-    if (accessKey === TEACHER_KEY) {
-      userType = 'teacher';
-    } else if (accessKey === STUDENT_KEY) {
-      userType = 'student';
-    } else {
-      setError('Invalid Access Key. Please ask your administrator.');
+    // 2. Validate Access Key (checked on the server; keys never reach the browser)
+    const access = await resolveAccessKey(accessKey);
+    if (!access.ok) {
+      setError(access.error);
       setLoading(false);
       return;
     }
+    const userType = access.role;
 
     try {
       // 3. Check Username Uniqueness (Firestore)
@@ -177,7 +174,8 @@ export default function LoginPage() {
       localStorage.setItem('userType', userType);
       localStorage.setItem('userName', name);
 
-      router.push('/dashboard');
+      // New accounts set up their learning profile first.
+      router.push('/onboarding?welcome=1');
 
     } catch (err: any) {
       console.error('Signup error:', err);
@@ -299,11 +297,11 @@ export default function LoginPage() {
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="signup-key">Join Code (Access Key)</Label>
+                  <Label htmlFor="signup-key">Access Key</Label>
                   <Input
                     id="signup-key"
                     type="password"
-                    placeholder="Ask your teacher"
+                    placeholder="Student, teacher or alumni key"
                     value={accessKey}
                     onChange={(e) => setAccessKey(e.target.value)}
                     required

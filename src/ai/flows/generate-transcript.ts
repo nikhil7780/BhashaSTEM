@@ -6,6 +6,7 @@ import { z } from 'genkit';
 const GenerateTranscriptInputSchema = z.object({
     fileUrl: z.string().describe('The URL of the video/audio file.'),
     targetLanguage: z.string().describe('The language to transcribe/translate into.'),
+    contentType: z.string().optional().describe('MIME type of the file, e.g. audio/mpeg or video/mp4.'),
 });
 
 export type GenerateTranscriptInput = z.infer<typeof GenerateTranscriptInputSchema>;
@@ -26,13 +27,12 @@ const generateTranscriptFlow = ai.defineFlow(
         inputSchema: GenerateTranscriptInputSchema,
         outputSchema: GenerateTranscriptOutputSchema,
     },
-    async ({ fileUrl, targetLanguage }) => {
+    async ({ fileUrl, targetLanguage, contentType }) => {
         // We use the multimodal model to process the video directly
         const { output } = await ai.generate({
-            model: 'vertexai/gemini-2.0-flash-exp',
             output: { schema: GenerateTranscriptOutputSchema },
             prompt: [
-                { media: { url: fileUrl } },
+                { media: { url: fileUrl, contentType: contentType || 'video/mp4' } },
                 {
                     text: `You are an expert transcriber and translator. 
                     

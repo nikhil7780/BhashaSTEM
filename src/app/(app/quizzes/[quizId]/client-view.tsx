@@ -118,9 +118,9 @@ export default function QuizClientView({ quizId }: { quizId: string }) {
   const questions =
     firestore && questionsData
       ? questionsData.map(q => ({
-          ...q,
-          ref: doc(firestore, `classSections/IS-B/quizzes/${quizId}/questions/${q.id}`),
-        }))
+        ...q,
+        ref: doc(firestore, `classSections/IS-B/quizzes/${quizId}/questions/${q.id}`),
+      }))
       : [];
 
   return (
@@ -204,7 +204,7 @@ function TeacherView({
   questionsRef,
 }: {
   questions: (Omit<Question, 'answers'> & { ref: DocumentReference })[];
-  questionsRef: Query | null;
+  questionsRef: import('firebase/firestore').CollectionReference | null;
 }) {
   const handleAddQuestion = () => {
     if (!questionsRef) return;
@@ -311,7 +311,7 @@ function EditableAnswersList({
       {(answers || []).map(answer => (
         <EditableAnswer
           key={answer.id}
-          answer={{...answer, ref: doc(answersRef!.firestore, answersRef!.path, answer.id)}}
+          answer={{ ...answer, ref: doc(answersRef!.firestore, answersRef!.path, answer.id) }}
           question={question}
           allAnswers={answers || []}
         />
@@ -346,7 +346,7 @@ function EditableAnswer({
   const handleSetCorrect = async () => {
     if (!firestore) return;
     const batch = writeBatch(firestore);
-    
+
     // Set this answer as correct
     batch.update(answer.ref, { isCorrect: true });
     // Set this as the correct answer ID on the question
@@ -422,34 +422,34 @@ function StudentView({
 
   const handleSubmit = () => {
     if (!questions || !firestore || !user) return;
-    
+
     let newScore = 0;
     questions.forEach((q: Omit<Question, 'answers' | 'ref'>) => {
       if (selectedAnswers[q.id] === q.correctAnswerId) {
         newScore++;
       }
     });
-    
+
     const timeTaken = (Date.now() - startTime) / 1000; // in seconds
     const xpGained = newScore * 10; // 10 XP per correct answer
 
     setScore(newScore);
     setSubmitted(true);
-    
+
     const resultsRef = collection(firestore, 'users', user.uid, 'studentQuizResults');
     addDocumentNonBlocking(resultsRef, {
-        userId: user.uid,
-        quizId: quizId,
-        score: newScore,
-        totalQuestions: questions.length,
-        submissionDateTime: serverTimestamp(),
-        timeTaken,
-        xpGained
+      userId: user.uid,
+      quizId: quizId,
+      score: newScore,
+      totalQuestions: questions.length,
+      submissionDateTime: serverTimestamp(),
+      timeTaken,
+      xpGained
     });
 
     const userProfileRef = doc(firestore, 'users', user.uid);
     updateDocumentNonBlocking(userProfileRef, {
-        totalXp: increment(xpGained)
+      totalXp: increment(xpGained)
     });
   };
 
@@ -457,21 +457,21 @@ function StudentView({
     <div className="space-y-6">
       <Card>
         <CardContent className="p-4 flex items-center gap-4">
-            <Languages className="h-5 w-5 text-muted-foreground"/>
-            <Label htmlFor="language-select" className="text-sm font-medium">Quiz Language</Label>
-            <Select onValueChange={(value) => setSelectedLanguage(value as Language)} defaultValue={selectedLanguage}>
-                <SelectTrigger id="language-select" className="w-[180px]">
-                    <SelectValue placeholder="Select language" />
-                </SelectTrigger>
-                <SelectContent>
-                    {languages.map(lang => (
-                        <SelectItem key={lang} value={lang}>{lang}</SelectItem>
-                    ))}
-                </SelectContent>
-            </Select>
+          <Languages className="h-5 w-5 text-muted-foreground" />
+          <Label htmlFor="language-select" className="text-sm font-medium">Quiz Language</Label>
+          <Select onValueChange={(value) => setSelectedLanguage(value as Language)} defaultValue={selectedLanguage}>
+            <SelectTrigger id="language-select" className="w-[180px]">
+              <SelectValue placeholder="Select language" />
+            </SelectTrigger>
+            <SelectContent>
+              {languages.map(lang => (
+                <SelectItem key={lang} value={lang}>{lang}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </CardContent>
       </Card>
-      
+
       {questions?.map((q, index: number) => (
         <QuestionDisplay
           key={q.id}
@@ -528,7 +528,7 @@ function QuestionDisplay({
   const [isTranslating, setIsTranslating] = useState(false);
 
   const translateContent = useCallback(async (lang: Language, qText: string, ans: Omit<Answer, 'ref'>[]) => {
-    const originalAnswers: {[id: string]: string} = {};
+    const originalAnswers: { [id: string]: string } = {};
     ans.forEach(a => originalAnswers[a.id] = a.text);
     const originalContent = { questionText: qText, answers: originalAnswers };
 
@@ -536,7 +536,7 @@ function QuestionDisplay({
       setTranslatedContent(originalContent);
       return;
     }
-    
+
     setIsTranslating(true);
     try {
       const answersToTranslate = ans.map(a => ({ id: a.id, text: a.text }));
@@ -546,7 +546,7 @@ function QuestionDisplay({
         targetLanguage: lang,
       });
 
-      const translatedAnswers: {[id: string]: string} = {};
+      const translatedAnswers: { [id: string]: string } = {};
       result.translatedAnswers.forEach(a => {
         translatedAnswers[a.id] = a.text;
       });
@@ -559,7 +559,7 @@ function QuestionDisplay({
     } catch (e) {
       console.error("Translation failed", e);
       // Fallback to English on failure
-       setTranslatedContent(originalContent);
+      setTranslatedContent(originalContent);
     } finally {
       setIsTranslating(false);
     }

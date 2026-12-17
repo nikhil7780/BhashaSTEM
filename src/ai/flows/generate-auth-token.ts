@@ -36,7 +36,7 @@ export type GenerateAuthTokenOutput = z.infer<
 >;
 
 // Initialize Firebase Admin SDK if not already initialized
-if (!admin.apps.length) {
+if (!admin.apps.some(a => a?.name === '[DEFAULT]')) {
   admin.initializeApp();
 }
 

@@ -14,20 +14,35 @@ import { z } from 'genkit';
 import * as admin from 'firebase-admin';
 
 import { getGoogleCredentials } from '@/lib/google-auth';
+import { firebaseConfig } from '@/firebase/config';
 
-// Initialize Firebase Admin SDK if not already initialized
-if (!admin.apps.length) {
+// Optional answer cache in Firestore via the Admin SDK. Looks up the DEFAULT
+// Admin app specifically (other named Admin apps may exist, e.g. the ID-token
+// verifier), creates it lazily, and returns null if it cannot start, so
+// answering never depends on the cache.
+let cacheDb: admin.firestore.Firestore | null | undefined;
+function getCacheDb(): admin.firestore.Firestore | null {
+  if (cacheDb !== undefined) return cacheDb;
   try {
+    const existing = admin.apps.find(a => a?.name === '[DEFAULT]');
     const credentials = getGoogleCredentials();
-    admin.initializeApp({
-      credential: credentials ? admin.credential.cert(credentials) : undefined
-    });
+    // The cache lives in the app's own Firebase project; a key for another project can't reach it.
+    const appProject = process.env.FIREBASE_PROJECT_ID || firebaseConfig.projectId;
+    if (!existing && credentials?.project_id !== appProject) {
+      console.info(`[ask] Answer cache off: server key is for "${credentials?.project_id ?? 'none'}", not "${appProject}".`);
+      cacheDb = null;
+      return cacheDb;
+    }
+    const app =
+      existing ??
+      admin.initializeApp(credentials ? { credential: admin.credential.cert(credentials) } : undefined);
+    cacheDb = app.firestore();
   } catch (e) {
-    console.error('Firebase admin initialization error', e);
+    console.warn('[ask] Answer cache disabled:', (e as Error).message);
+    cacheDb = null;
   }
+  return cacheDb;
 }
-
-const db = admin.firestore();
 
 
 const AnswerVernacularQuestionInputSchema = z.object({
@@ -59,8 +74,7 @@ const answerVernacularQuestionPrompt = ai.definePrompt({
   name: 'answerVernacularQuestionPrompt',
   input: { schema: AnswerVernacularQuestionInputSchema },
   output: { schema: AnswerVernacularQuestionOutputSchema },
-  model: 'vertexai/gemini-2.0-flash-exp',
-  prompt: `You are a helpful STEM tutor. A student will ask a question in their native language, and you will respond with an answer or guidance in the same language.
+  prompt: `You are a helpful STEM tutor. A student will ask a question in their native language, and you will respond with an answer or guidance in the same language, written in that language's native script (e.g. Devanagari for Hindi), not romanised letters.
 
   Language: {{{language}}}
   Question: {{{question}}}
@@ -75,7 +89,8 @@ const answerVernacularQuestionFlow = ai.defineFlow(
   },
   async ({ question, language }) => {
     // 1. Check cache first
-    try {
+    const db = getCacheDb();
+    if (db) try {
       const cacheRef = db.collection('cachedQuestions');
       const q = cacheRef.where('question', '==', question).where('language', '==', language).limit(1);
       const snapshot = await q.get();
@@ -98,14 +113,14 @@ const answerVernacularQuestionFlow = ai.defineFlow(
     const answer = output.answer;
 
     // 3. Save to cache (don't await, let it run in the background)
-    try {
+    if (db) try {
       const cacheRef = db.collection('cachedQuestions');
       cacheRef.add({
         question,
         language,
         answer,
         createdAt: admin.firestore.FieldValue.serverTimestamp(),
-      });
+      }).catch(e => console.warn('[ask] Cache save failed:', e.message));
     } catch (error) {
       console.error("Error saving to cache:", error);
       // Don't block, just log

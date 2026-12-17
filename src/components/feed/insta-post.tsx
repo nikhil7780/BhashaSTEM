@@ -14,7 +14,7 @@ import {
 import Link from "next/link";
 import Image from "next/image";
 import { formatDistanceToNow } from "date-fns";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import {
     useFirestore,
     useUser,
@@ -274,14 +274,13 @@ export function InstaPost({ post }: { post: Post }) {
     );
 
     // We use useDoc to sync initial state, but then we take over optimistically
-    useDoc(likeRef, {
-        onSnapshot: (snap) => {
-            if (!hasLikedLoaded) {
-                setOptimisticLiked(snap.exists());
-                setHasLikedLoaded(true);
-            }
+    const { data: likeData, isLoading: likeIsLoading } = useDoc(likeRef);
+    useEffect(() => {
+        if (!hasLikedLoaded && !likeIsLoading) {
+            setOptimisticLiked(!!likeData);
+            setHasLikedLoaded(true);
         }
-    });
+    }, [likeData, likeIsLoading, hasLikedLoaded]);
 
     const handleLike = async () => {
         if (!user || !firestore) return;

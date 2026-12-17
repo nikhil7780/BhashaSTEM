@@ -4,14 +4,18 @@ import * as React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
-  ClipboardCheck,
   LayoutDashboard,
-  Library,
   MessageCircle,
   Sparkles,
   Search,
   Rss,
+  Zap,
+  Target,
+  School,
+  BookOpen,
+  MessagesSquare,
 } from 'lucide-react';
+import { UnreadBadge } from '@/components/engagement/unread-badge';
 import {
   SidebarProvider,
   Sidebar,
@@ -26,13 +30,45 @@ import {
 import { Header } from '@/components/common/Header';
 import { cn } from '@/lib/utils';
 import { FirebaseClientProvider, useUser } from '@/firebase';
+import { useProfile } from '@/hooks/use-profile';
+import { isStaff } from '@/lib/engagement/profile';
 import { useRouter } from 'next/navigation';
+
+const TEACHER_HIDDEN_ROUTES = new Set([
+  '/quests',
+  '/search',
+  '/messages',
+  '/ask',
+  '/recommendations',
+]);
+
+const TEACHER_HIDDEN_CAMPUS_ROUTES = ['/campus/mentors', '/campus/qa'];
 
 const navItems = [
   {
     href: '/dashboard',
     icon: LayoutDashboard,
     label: 'Dashboard',
+  },
+  {
+    href: '/courses',
+    icon: BookOpen,
+    label: 'My Courses',
+  },
+  {
+    href: '/bytes',
+    icon: Zap,
+    label: 'Bytes',
+  },
+  {
+    href: '/quests',
+    icon: Target,
+    label: 'Quests & Leagues',
+  },
+  {
+    href: '/campus',
+    icon: School,
+    label: 'Campus',
   },
   {
     href: '/feed',
@@ -42,17 +78,12 @@ const navItems = [
   {
     href: '/search',
     icon: Search,
-    label: 'Search Users',
+    label: 'Find People',
   },
   {
-    href: '/library',
-    icon: Library,
-    label: 'Content Library',
-  },
-  {
-    href: '/quizzes',
-    icon: ClipboardCheck,
-    label: 'Assessments',
+    href: '/messages',
+    icon: MessagesSquare,
+    label: 'Messages',
   },
   {
     href: '/ask',
@@ -69,13 +100,35 @@ const navItems = [
 function AppNavigation({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { user, isUserLoading } = useUser();
+  const { profile } = useProfile();
   const router = useRouter();
+  const [storedRole, setStoredRole] = React.useState<string | null>(null);
+
+  React.useEffect(() => {
+    setStoredRole(localStorage.getItem('userType'));
+  }, []);
+
+  const role = profile?.userType ?? storedRole;
+  const staff = isStaff(role);
 
   React.useEffect(() => {
     if (!isUserLoading && !user) {
       router.push('/login');
     }
   }, [user, isUserLoading, router]);
+
+  React.useEffect(() => {
+    if (pathname === '/quizzes' || pathname === '/quizzes/' || pathname.startsWith('/library')) {
+      router.replace('/courses');
+      return;
+    }
+    if (!staff) return;
+    if (TEACHER_HIDDEN_CAMPUS_ROUTES.some(r => pathname.startsWith(r))) {
+      router.replace('/campus');
+    } else if (Array.from(TEACHER_HIDDEN_ROUTES).some(r => pathname.startsWith(r))) {
+      router.replace('/dashboard');
+    }
+  }, [staff, pathname, router]);
 
   if (isUserLoading) {
     // You can show a loading spinner here
@@ -89,6 +142,10 @@ function AppNavigation({ children }: { children: React.ReactNode }) {
   if (!user) {
     return null;
   }
+
+  const visibleNavItems = staff
+    ? navItems.filter(item => !TEACHER_HIDDEN_ROUTES.has(item.href))
+    : navItems;
 
   return (
     <SidebarProvider>
@@ -112,18 +169,19 @@ function AppNavigation({ children }: { children: React.ReactNode }) {
           </SidebarHeader>
 
           <SidebarMenu>
-            {navItems.map(item => (
+            {visibleNavItems.map(item => (
               <SidebarMenuItem key={item.href}>
-                <Link href={item.href} passHref>
-                  <SidebarMenuButton
-                    isActive={pathname.startsWith(item.href)}
-                    tooltip={{ children: item.label }}
-                    as="a"
-                  >
+                <SidebarMenuButton
+                  isActive={pathname.startsWith(item.href)}
+                  tooltip={{ children: item.label }}
+                  asChild
+                >
+                  <Link href={item.href}>
                     <item.icon />
                     <span>{item.label}</span>
-                  </SidebarMenuButton>
-                </Link>
+                    {item.href === '/messages' && <UnreadBadge />}
+                  </Link>
+                </SidebarMenuButton>
               </SidebarMenuItem>
             ))}
           </SidebarMenu>
@@ -146,4 +204,3 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   );
 }
 
-    
